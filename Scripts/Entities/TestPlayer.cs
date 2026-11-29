@@ -93,40 +93,64 @@ public partial class TestPlayer : Player
 		switch (_sprite.Animation)
 		{
 			case "Idle":
-				_collisionBody.Position = new Vector2(-3.0f, -106.5f);
-				_collisionBody.RotationDegrees = 7.4f;
-				((CapsuleShape2D)GetNode<CollisionShape2D>("CollisionBody").Shape).Radius = 75.0f;
-				((CapsuleShape2D)GetNode<CollisionShape2D>("CollisionBody").Shape).Height = 690.0f;
-				_collisionPelvis.Position = new Vector2(-3.0f, 97.5f);
-				_collisionPelvis.RotationDegrees = 93.4f;
-				((CapsuleShape2D)GetNode<CollisionShape2D>("CollisionPelvis").Shape).Radius = 121.0f;
-				((CapsuleShape2D)GetNode<CollisionShape2D>("CollisionPelvis").Shape).Height = 323.0f;
-				_collisionLegL.Position = new Vector2(-103.0f, 237.5f);
-				_collisionLegL.RotationDegrees = 20.6f;
-				((CapsuleShape2D)GetNode<CollisionShape2D>("CollisionLegL").Shape).Radius = 37.0f;
-				((CapsuleShape2D)GetNode<CollisionShape2D>("CollisionLegL").Shape).Height = 795.0f;
-				_collisionLegR.Position = new Vector2(118.0f, 226.5f);
-				_collisionLegR.RotationDegrees = -21.2f;
-				((CapsuleShape2D)GetNode<CollisionShape2D>("CollisionLegR").Shape).Radius = 37.0f;
-				((CapsuleShape2D)GetNode<CollisionShape2D>("CollisionLegR").Shape).Height = 795.0f;
+				switch (_sprite.Frame)
+				{
+					case 0:
+						_collisionBody.Position = new Vector2(12.5f, -95.0f);
+						_collisionBody.RotationDegrees = 7.4f;
+						((CapsuleShape2D)GetNode<CollisionShape2D>("CollisionBody").Shape).Radius = 78.0f;
+						((CapsuleShape2D)GetNode<CollisionShape2D>("CollisionBody").Shape).Height = 690.0f;
+						_collisionPelvis.Position = new Vector2(-22.5f, 115.0f);
+						_collisionPelvis.RotationDegrees = 93.4f;
+						((CapsuleShape2D)GetNode<CollisionShape2D>("CollisionPelvis").Shape).Radius = 121.0f;
+						((CapsuleShape2D)GetNode<CollisionShape2D>("CollisionPelvis").Shape).Height = 242.0f;
+						_collisionLegL.Position = new Vector2(-122.5f, 385.0f);
+						_collisionLegL.RotationDegrees = 21.2f;
+						((CapsuleShape2D)GetNode<CollisionShape2D>("CollisionLegL").Shape).Radius = 37.0f;
+						((CapsuleShape2D)GetNode<CollisionShape2D>("CollisionLegL").Shape).Height = 795.0f;
+						_collisionLegR.Position = new Vector2(147.5f, 385.0f);
+						_collisionLegR.RotationDegrees = -21.2f;
+						((CapsuleShape2D)GetNode<CollisionShape2D>("CollisionLegR").Shape).Radius = 37.0f;
+						((CapsuleShape2D)GetNode<CollisionShape2D>("CollisionLegR").Shape).Height = 795.0f;
+						break;
+					case 1:
+						_collisionBody.Position = new Vector2(12.5f, -145.0f);
+						_collisionPelvis.Position = new Vector2(0.0f, 65.0f);
+						_collisionLegL.Position = new Vector2(-117.5f, 335.0f);
+						_collisionLegR.Position = new Vector2(152.5f, 335.0f);
+						break;
+					case 2:
+						_collisionBody.Position = new Vector2(20.0f, -195.0f);
+						_collisionPelvis.Position = new Vector2(2.5f, 15.0f);
+						_collisionLegL.Position = new Vector2(-115.0f, 285.0f);
+						_collisionLegR.Position = new Vector2(155.0f, 285.0f);
+						break;
+					case 3:
+						_collisionBody.Position = new Vector2(17.5f, -137.5f);
+						_collisionPelvis.Position = new Vector2(-5.0f, 75.0f);
+						_collisionLegL.Position = new Vector2(-117.5f, 342.5f);
+						_collisionLegR.Position = new Vector2(152.5f, 342.5f);
+						break;
+				}
 				break;
+
 			case "RoundhouseKick":
 				switch (_sprite.Frame)
 				{
 					case 0:
-						_collisionBody.Position = new Vector2(-3.0f, -106.5f);
+						_collisionBody.Position = new Vector2(12.5f, -95.0f);
 						_collisionBody.RotationDegrees = 7.4f;
-						((CapsuleShape2D)GetNode<CollisionShape2D>("CollisionBody").Shape).Radius = 75.0f;
+						((CapsuleShape2D)GetNode<CollisionShape2D>("CollisionBody").Shape).Radius = 78.0f;
 						((CapsuleShape2D)GetNode<CollisionShape2D>("CollisionBody").Shape).Height = 690.0f;
-						_collisionPelvis.Position = new Vector2(-3.0f, 97.5f);
+						_collisionPelvis.Position = new Vector2(-22.5f, 115.0f);
 						_collisionPelvis.RotationDegrees = 93.4f;
 						((CapsuleShape2D)GetNode<CollisionShape2D>("CollisionPelvis").Shape).Radius = 121.0f;
-						((CapsuleShape2D)GetNode<CollisionShape2D>("CollisionPelvis").Shape).Height = 323.0f;
-						_collisionLegL.Position = new Vector2(-103.0f, 237.5f);
-						_collisionLegL.RotationDegrees = 20.6f;
+						((CapsuleShape2D)GetNode<CollisionShape2D>("CollisionPelvis").Shape).Height = 242.0f;
+						_collisionLegL.Position = new Vector2(-122.5f, 385.0f);
+						_collisionLegL.RotationDegrees = 21.2f;
 						((CapsuleShape2D)GetNode<CollisionShape2D>("CollisionLegL").Shape).Radius = 37.0f;
 						((CapsuleShape2D)GetNode<CollisionShape2D>("CollisionLegL").Shape).Height = 795.0f;
-						_collisionLegR.Position = new Vector2(118.0f, 226.5f);
+						_collisionLegR.Position = new Vector2(147.5f, 385.0f);
 						_collisionLegR.RotationDegrees = -21.2f;
 						((CapsuleShape2D)GetNode<CollisionShape2D>("CollisionLegR").Shape).Radius = 37.0f;
 						((CapsuleShape2D)GetNode<CollisionShape2D>("CollisionLegR").Shape).Height = 795.0f;
@@ -225,19 +249,19 @@ public partial class TestPlayer : Player
 				switch (_sprite.Frame)
 				{
 					case 0:
-						_collisionBody.Position = new Vector2(-3.0f, -106.5f);
+						_collisionBody.Position = new Vector2(12.5f, -95.0f);
 						_collisionBody.RotationDegrees = 7.4f;
-						((CapsuleShape2D)GetNode<CollisionShape2D>("CollisionBody").Shape).Radius = 75.0f;
+						((CapsuleShape2D)GetNode<CollisionShape2D>("CollisionBody").Shape).Radius = 78.0f;
 						((CapsuleShape2D)GetNode<CollisionShape2D>("CollisionBody").Shape).Height = 690.0f;
-						_collisionPelvis.Position = new Vector2(-3.0f, 97.5f);
+						_collisionPelvis.Position = new Vector2(-22.5f, 115.0f);
 						_collisionPelvis.RotationDegrees = 93.4f;
 						((CapsuleShape2D)GetNode<CollisionShape2D>("CollisionPelvis").Shape).Radius = 121.0f;
-						((CapsuleShape2D)GetNode<CollisionShape2D>("CollisionPelvis").Shape).Height = 323.0f;
-						_collisionLegL.Position = new Vector2(-103.0f, 237.5f);
-						_collisionLegL.RotationDegrees = 20.6f;
+						((CapsuleShape2D)GetNode<CollisionShape2D>("CollisionPelvis").Shape).Height = 242.0f;
+						_collisionLegL.Position = new Vector2(-122.5f, 385.0f);
+						_collisionLegL.RotationDegrees = 21.2f;
 						((CapsuleShape2D)GetNode<CollisionShape2D>("CollisionLegL").Shape).Radius = 37.0f;
 						((CapsuleShape2D)GetNode<CollisionShape2D>("CollisionLegL").Shape).Height = 795.0f;
-						_collisionLegR.Position = new Vector2(118.0f, 226.5f);
+						_collisionLegR.Position = new Vector2(147.5f, 385.0f);
 						_collisionLegR.RotationDegrees = -21.2f;
 						((CapsuleShape2D)GetNode<CollisionShape2D>("CollisionLegR").Shape).Radius = 37.0f;
 						((CapsuleShape2D)GetNode<CollisionShape2D>("CollisionLegR").Shape).Height = 795.0f;

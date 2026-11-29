@@ -1,8 +1,10 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using System.Runtime.InteropServices;
 using System.Text.RegularExpressions;
 using Godot;
+using Morph.Scripts.UI;
 
 namespace Morph.Scripts;
 
@@ -43,8 +45,8 @@ public partial class Player : CharacterBody2D
 	protected Godot.Collections.Dictionary InitialDict { get; set; }= 
 		new Godot.Collections.Dictionary();
 
-	protected Godot.Collections.Dictionary<Player.Characters, Attacks> AttackDict { get; set; } =
-		new Godot.Collections.Dictionary<Characters, Attacks>();
+	protected Godot.Collections.Dictionary<Player.Characters, Godot.Collections.Array<Attacks>> AttackDict { get; set; } = new();
+	
 	private const string JsonPath = "res://Json/Attacks.json";
 	
 	// Movement and Velocity
@@ -75,6 +77,10 @@ public partial class Player : CharacterBody2D
 	public Area2D DamageArea { get; protected set; }
 	public CollisionShape2D DamageCollision { get; protected set; }
 	public Node2D AttackPoint { get; protected set; }
+	public RadialUI Rad { get; protected set; }
+	
+	// Information
+	public bool InRadialMenu { get; protected set; } = false; 
 	
 	// Others
 	public Vector2 initialScale { get; protected set; }
@@ -84,8 +90,11 @@ public partial class Player : CharacterBody2D
 
 	public override void _Ready()
 	{
-		// Setup
+		// Radial UI Setup
 		LoadAttacks();
+		Rad = new RadialUI(AttackDict);
+		this.GetParent<Node2D>().GetNode<CanvasLayer>("RadialUICanvasLayer").AddChild(Rad);
+		Rad.GetParent<CanvasLayer>().Hide();
 		
 		// Setting Variables
 		DamageArea = GetNode<Area2D>("DmgArea");
@@ -144,6 +153,21 @@ public partial class Player : CharacterBody2D
 
 	public override void _Input(InputEvent @event)
 	{
+
+		if (Input.IsActionJustPressed("RadialMenu"))
+		{
+			if (InRadialMenu)
+			{
+				Rad.GetParent<CanvasLayer>().Hide();
+				InRadialMenu = false;
+			}
+			else
+			{
+				Rad.GetParent<CanvasLayer>().Show();
+				InRadialMenu = true;
+			}
+		}
+		
 		if (@event is InputEventMouseButton eventMouseButton && eventMouseButton.ButtonIndex == MouseButton.Right)
 		{
 			if (GetGlobalMousePosition().X > this.Position.X)
@@ -278,19 +302,19 @@ public partial class Player : CharacterBody2D
 			
 			Godot.Collections.Array<Godot.Collections.Dictionary<string, string>> valueArray 
 				= value.AsGodotArray<Godot.Collections.Dictionary<string, string>>(); // converts the Variant into an Array
-
-			List<Attacks> list = new List<Attacks>();
+			
+			Godot.Collections.Array<Attacks> gdArray = new Godot.Collections.Array<Attacks>();
 			for (int i = 0; i < valueArray.Count; i++)
 			{
 				Godot.Collections.Dictionary<string, string> dict = valueArray[i];
 				string name = dict["Name"];
 				Texture2D texture = GD.Load<Texture2D>(dict["Texture"]);
 				Attacks a = new Attacks((Characters)index, name, texture);
-				list.Add(a);
+				gdArray.Add(a);
 			}
-			// AttackDict
-			GD.Print(AttackDict);
-			
+
+			AttackDict.Add((Characters)index, gdArray);
+
 		}
 	}
 }

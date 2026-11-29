@@ -103,3 +103,5 @@ position = Vector2(2379, 1254)
 
 [node name="TestEnemy" parent="." unique_id=883147929 instance=ExtResource("2_rvslj")]
 position = Vector2(3069, 1226)
+
+[node name="RadialUICanvasLayer" type="CanvasLayer" parent="." unique_id=295449208]

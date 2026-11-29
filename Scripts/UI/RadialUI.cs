@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using System.Linq;
 using Godot;
 
 namespace Morph.Scripts.UI;
@@ -6,29 +7,40 @@ namespace Morph.Scripts.UI;
 // [Tool]
 public partial class RadialUI : Control
 {
-	[Export] public Color BgColor { get; set; }
-	[Export] public Color LineColor { get; set; }
-	
-	[Export] public int Radius { get; set; }
-	[Export] public int Width { get; set; }	
-	
-	[Export] public int InnerRadius { get; set; }
-	[Export] public int InnerWidth { get; set; }
+	[Export] public Color BgColor { get; set; } = new Color(0.0f, 0.0f, 0.0f, 100.0f/255.0f);
+	[Export] public Color LineColor { get; set; } = new Color(255.0f, 255.0f, 255.0f, 100.0f/255.0f);
+
+	[Export] public int Radius { get; set; } = 1024;
+	[Export] public int Width { get; set; } = 8;
+
+	[Export] public int InnerRadius { get; set; } = 128;
+	[Export] public int InnerWidth { get; set; } = 8;
 	
 	public List<Attacks> Options { get; private set; } = new List<Attacks>();
 
-	public RadialUI(List<Attacks> A)
+	public RadialUI(Godot.Collections.Dictionary
+		<Player.Characters, Godot.Collections.Array<Attacks>> dict)
 	{
-		AttackUpdate(A);
+		Godot.Collections.Array<Attacks> a = dict.Values.First();
+		AttackUpdate(a);
 	}
 	
-	private void AttackUpdate(List<Attacks> attacks)
+	private void AttackUpdate(Godot.Collections.Array<Attacks> attacks)
 	{
 		Options.Clear();
 		foreach (Attacks a in attacks)
 		{
 			Options.Add(a);
 		}
+	}
+
+	private float w;
+	private float h;
+	public override void _Ready()
+	{
+		w = GetViewport().GetVisibleRect().Size.X;
+		h = GetViewport().GetVisibleRect().Size.Y;
+		this.Position = new Vector2(w / 2f, h / 2f);
 	}
 	
 	public override void _Draw()
@@ -40,17 +52,53 @@ public partial class RadialUI : Control
 
 		if (Options.Count >= 3)
 		{
-			for (int i = 0; i <= Options.Count -1; i++)
+			for (int i = 0; i <= Options.Count - 1; i++)
 			{
 				float rads = 2 * Mathf.Pi * i / (Options.Count - 1);
 				Vector2 P = Vector2.FromAngle(rads);
 				DrawLine(P*InnerRadius, P*Radius, LineColor, InnerWidth, true);
 			}
 		}
+		else if (Options.Count == 2)
+		{
+			Vector2 P1positive = new Vector2(InnerRadius, 0);
+			Vector2 P2positive = new Vector2(Radius, 0);
+			Vector2 P1negative = new Vector2(-InnerRadius, 0);
+			Vector2 P2negative = new Vector2(-Radius, 0);
+			
+			DrawLine(P1positive, P2positive, LineColor, InnerWidth, true);
+			DrawLine(P1negative, P2negative, LineColor, InnerWidth, true);
+			if (GetParent<CanvasLayer>().GetChildCount() == 1)
+			{
+				Vector2 delta_r = new Vector2(0.0f, Radius) - new Vector2(0.0f, InnerRadius);
+				int i = 0;
+				foreach (Attacks a in Options)
+				{
+					GetParent<CanvasLayer>().AddChild(a);
+					a.DrawTexture();
+					a.Scale = new Vector2(0.5f, 0.5f);
+					if (i == 0)
+					{
+						a.Position = (new Vector2(w / 2f, h / 2f) - delta_r / 2f) + new Vector2(-312.5f, -482.5f);
+						i++;
+					}
+					else
+					{
+						a.Position = (new Vector2(w / 2f, h / 2f) - delta_r / 2f) + new Vector2(-312.5f, -482.5f) + new Vector2(0f, Radius);
+						i = 0;
+					}
+				}
+				// MoveToFront();
+			}
+		}
+		Vector2 mousePos =  GetViewport().GetMousePosition();
+		DrawLine(mousePos - new Vector2(w / 2f, h / 2f), Vector2.Zero, Colors.White, Width, true);
 	}
 
-	public override void _Process(double delta)
+	public override void _PhysicsProcess(double delta)
 	{
 		QueueRedraw();
+		// Vector2 mousePos =  GetViewport().GetMousePosition();
+		// DrawLine(mousePos, Vector2.Zero, Colors.White, Width, true);
 	}
 }

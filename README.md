@@ -25,7 +25,14 @@ Either open it in **Godot Engine 4** (the .NET version for C# support) or downlo
 **Rightclick**: Aim (left or right)  
 **Spacebar**: Dashing (while moving)   
 **W-A-S-D**: Moving   
-**Ctrl**: Sprinting 
+**Ctrl**: Sprinting  
+**Shift**: Open Radial Menu
+
+## Note
+The Radial Menu (Shift) is currently not functional and purely cosmetic. Functionality will be added next week.
+
+## Newest Game Release
+[:3](https://github.com/Jeebowcsdot/Morphral/releases/tag/v0.0.6)
 
 ## Important Notice
 The game is currently in it's very early development stages. 
