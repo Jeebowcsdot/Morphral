@@ -2,9 +2,12 @@
 
 [ext_resource type="Script" uid="uid://djdg4ppwd0dp" path="res://Scripts/Entities/TestPlayer.cs" id="1_4qb2e"]
 [ext_resource type="Texture2D" uid="uid://722g2roqogcj" path="res://Sprites/Single Sprites/PlayerSpriteSheet0.png" id="2_elxym"]
+[ext_resource type="Texture2D" uid="uid://c3cv48ycf7fx2" path="res://Sprites/Single Sprites/PlayerAttackStance0.png" id="3_aq8px"]
 [ext_resource type="Texture2D" uid="uid://ky11f4q77l4q" path="res://Sprites/Single Sprites/PlayerSpriteSheet1.png" id="3_h8kk6"]
 [ext_resource type="Texture2D" uid="uid://b1bqoaj77iot0" path="res://Sprites/Single Sprites/PlayerSpriteSheet2.png" id="4_6fefc"]
+[ext_resource type="Texture2D" uid="uid://be718fcw78xtr" path="res://Sprites/Single Sprites/PlayerAttackStance1.png" id="4_6qkhh"]
 [ext_resource type="Texture2D" uid="uid://bxqwah7w3f7jh" path="res://Sprites/Single Sprites/PlayerSpriteSheet3.png" id="5_oa6le"]
+[ext_resource type="Texture2D" uid="uid://4gkjrrrmruhy" path="res://Sprites/Single Sprites/PlayerAttackStance2.png" id="5_s1dlr"]
 [ext_resource type="Texture2D" uid="uid://c6d6iepgd7dui" path="res://Sprites/Single Sprites/PlayerSpriteSheet4.png" id="6_gs1mh"]
 [ext_resource type="Texture2D" uid="uid://didegfxanumjc" path="res://Sprites/Single Sprites/PlayerSpriteSheet5.png" id="7_6fefc"]
 [ext_resource type="Texture2D" uid="uid://bkg0tbpb41auj" path="res://Sprites/Single Sprites/PlayerSpriteSheet6.png" id="8_oa6le"]
@@ -19,10 +22,19 @@ animations = [{
 "frames": [{
 "duration": 1.0,
 "texture": ExtResource("2_elxym")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_aq8px")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_6qkhh")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_s1dlr")
 }],
 "loop": 1,
 "name": &"Idle",
-"speed": 8.0
+"speed": 6.0
 }, {
 "frames": [{
 "duration": 1.0,
@@ -101,9 +113,8 @@ script = ExtResource("1_4qb2e")
 
 [node name="PlayerSpriteAnimated" type="AnimatedSprite2D" parent="." unique_id=308143250]
 sprite_frames = SubResource("SpriteFrames_k3vus")
-animation = &"SpinHookKick"
-frame = 3
-frame_progress = 0.302739
+animation = &"Idle"
+frame_progress = 0.27666
 offset = Vector2(309.99997, 42.5)
 
 [node name="CollisionBody" type="CollisionShape2D" parent="." unique_id=1480141035]
