@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using System.Linq;
+using System.Threading.Tasks.Dataflow;
 using Godot;
 
 namespace Morph.Scripts.UI;
@@ -15,6 +16,8 @@ public partial class RadialUI : Control
 
 	[Export] public int InnerRadius { get; set; } = 128;
 	[Export] public int InnerWidth { get; set; } = 8;
+
+	public int Selection {get; private set;} = 0;
 	
 	public List<Attacks> Options { get; private set; } = new List<Attacks>();
 
@@ -95,10 +98,40 @@ public partial class RadialUI : Control
 		DrawLine(mousePos - new Vector2(w / 2f, h / 2f), Vector2.Zero, Colors.White, Width, true);
 	}
 
-	public override void _PhysicsProcess(double delta)
+	public override void _Process(double delta)
 	{
 		QueueRedraw();
-		// Vector2 mousePos =  GetViewport().GetMousePosition();
-		// DrawLine(mousePos, Vector2.Zero, Colors.White, Width, true);
+
+		// Disclaimer: this section is currently hardcoded.
+		Vector2 mousePos = Viewport().GetMousePosition();
+		if (mousePos.Length < InnerRadius)
+		{
+			Selection = -1;
+		}
+		else if (mousePos.Length < Radius && mousePos.Length >= InnerRadius)
+		{
+			if (MousePos.Y < 0)
+			{
+				Selection = 0;
+			}
+			else
+			{
+				Selection = 1;
+			}
+		}
+		GD.Print(Selection);
+	}
+
+public override void _Input(InputEvent @event)
+	{
+		if (GetParent<CanvasLayer>().Visible == true)
+		{
+			GD.Print("visible");
+			Engine.TimeScale = 0.1f;
+		}
+		else
+		{
+			Engine.TimeScale = 1f;
+		}
 	}
 }

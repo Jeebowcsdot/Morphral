@@ -8,6 +8,12 @@ namespace Morph.Scripts;
 /// </summary>
 public partial class TestPlayer : Player
 {
+	// enums
+	public override enum PlayerAttacks {
+		RoundhouseKick,
+		SpinHookKick
+	}
+
 	// Animation
 	private AnimatedSprite2D _sprite;
 	private CollisionShape2D _collisionBody;
