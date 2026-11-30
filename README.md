@@ -13,7 +13,7 @@ Either open it in **Godot Engine 4** (the .NET version for C# support) or downlo
 **Important**: The most recent release only works on Linux. If you are on another Operating System (Windows, MacOS), you can only play it if you open it in the engine using the source code.
 
 ## How to open the game in Godot Engine 4
-1. Download the [latest Godot .NET release](https://godotengine.org/download/) and the [game's source code](https://github.com/Jeebowcsdot/Morphral/releases/tag/v0.0.3)
+1. Download the [latest Godot .NET release](https://godotengine.org/download/) and the [game's source code](https://github.com/Jeebowcsdot/Morphral/releases/tag/v0.0.6)
 2. Extract the game's source code on your computer
 3. Open Godot Engine 4
 4. Press "Import" (top left corner, next to "Create")
