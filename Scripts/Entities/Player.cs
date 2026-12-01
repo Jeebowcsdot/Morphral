@@ -14,11 +14,14 @@ namespace Morph.Scripts;
 
 public partial class Player : CharacterBody2D
 {
+	// enums
 	public enum Status
 	{
 		Default,
 		Tired
 	}
+
+	public enum PlayerAttacks;
 
 	public enum Actions
 	{

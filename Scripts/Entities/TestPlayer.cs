@@ -8,8 +8,8 @@ namespace Morph.Scripts;
 /// </summary>
 public partial class TestPlayer : Player
 {
-	protected new enum PlayerAttacks {
-		None,
+	// enums
+	public new enum PlayerAttacks {
 		RoundhouseKick,
 		SpinHookKick
 	}
