@@ -108,7 +108,7 @@ public partial class RadialUI : Control
 		{
 			Selection = -1;
 		}
-		else if (mousePos.Length < Radius && mousePos.Length >= InnerRadius)
+		else if (mousePos.Length() < Radius && mousePos.Length() >= InnerRadius)
 		{
 			if (MousePos.Y < 0)
 			{

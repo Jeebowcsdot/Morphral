@@ -9,7 +9,7 @@ namespace Morph.Scripts;
 public partial class TestPlayer : Player
 {
 	// enums
-	public override enum PlayerAttacks {
+	public new enum PlayerAttacks {
 		RoundhouseKick,
 		SpinHookKick
 	}
