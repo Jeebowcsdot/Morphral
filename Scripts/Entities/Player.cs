@@ -26,6 +26,7 @@ public partial class Player : CharacterBody2D
 	public enum Actions
 	{
 		RoundhouseKick,
+		SpinHookKick,
 		Dash
 	}
 
@@ -48,8 +49,9 @@ public partial class Player : CharacterBody2D
 	protected Godot.Collections.Dictionary InitialDict { get; set; }= 
 		new Godot.Collections.Dictionary();
 
-	protected Godot.Collections.Dictionary<Player.Characters, Godot.Collections.Array<Attacks>> AttackDict { get; set; } = new();
-	
+	protected Godot.Collections.Dictionary<Player.Characters, Godot.Collections.Array<Attacks>>
+	 AttackDict { get; set; } = new();
+
 	private const string JsonPath = "res://Json/Attacks.json";
 	
 	// Movement and Velocity
@@ -69,7 +71,6 @@ public partial class Player : CharacterBody2D
 	public float Stamina { get; protected set; } = 80.0f;
 	public float StaminaMax { get; protected set; }
 	public UI.CooldownBar Bar { get; protected set; }
-	public List<Attacks> PlayerAttacks { get; protected set; }
 	
 	protected float nBar = 0.0f;
 	public List<Actions> CooldownActions { get; protected set; } = new List<Actions>();
@@ -211,7 +212,7 @@ public partial class Player : CharacterBody2D
 		Timer timer = new Timer();
 		timer.WaitTime = t / 16.0f;
 		timer.Timeout += () => OnSpawnCooldownBarTimeout(bar, timer, action);
-		this.AddChild(timer);
+		AddChild(timer);
 		timer.Start();
 	}
 	

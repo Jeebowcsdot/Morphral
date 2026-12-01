@@ -103,14 +103,14 @@ public partial class RadialUI : Control
 		QueueRedraw();
 
 		// Disclaimer: this section is currently hardcoded.
-		Vector2 mousePos = Viewport().GetMousePosition();
-		if (mousePos.Length < InnerRadius)
+		Vector2 mousePos = GetViewport().GetMousePosition();
+		if (mousePos.Length() < InnerRadius)
 		{
 			Selection = -1;
 		}
 		else if (mousePos.Length() < Radius && mousePos.Length() >= InnerRadius)
 		{
-			if (MousePos.Y < 0)
+			if (mousePos.Y < 0)
 			{
 				Selection = 0;
 			}
@@ -119,7 +119,6 @@ public partial class RadialUI : Control
 				Selection = 1;
 			}
 		}
-		GD.Print(Selection);
 	}
 
 public override void _Input(InputEvent @event)
