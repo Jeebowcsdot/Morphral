@@ -29,7 +29,7 @@ public partial class TestPlayer : Player
 	private RandomNumberGenerator _rng;
 
 	// morphing
-	private PlayerAttacks _currentAttack = PlayerAttacks.RoundhouseKick;
+	private PlayerAttacks _currentAttack = PlayerAttacks.SpinHookKick;
 
 	public override void _Ready()
 	{
