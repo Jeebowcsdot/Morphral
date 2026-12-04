@@ -46,71 +46,21 @@ public partial class StaminaWheel : Node2D
 		else
 		{
 			Sprite.Texture = NormalTextureList[GetTextureInt()];
+			_player.Defense = _player.BaseDefense 
+			* EulersMethod((16 - GetTextureInt()) as float, true); 
 		}
-		// else if (Stamina == StaminaMax || Stamina >= 15 * StaminaMax / 16)
-		// {
-		// 	_sprite.Texture = NormalTextureList[16];
-		// }
-		// else if (Stamina < 15 * StaminaMax / 16 && Stamina >= 14 * StaminaMax / 16)
-		// {
-		// 	_sprite.Texture = NormalTextureList[15];
-		// }
-		// else if (Stamina < 14 * StaminaMax / 16 && Stamina >= 13 * StaminaMax / 16)
-		// {
-		// 	_sprite.Texture = NormalTextureList[14];
-		// }
-		// else if (Stamina < 13 * StaminaMax / 16 && Stamina >= 12 * StaminaMax / 16)
-		// {
-		// 	_sprite.Texture = NormalTextureList[13];
-		// }
-		// else if (Stamina < 12 * StaminaMax / 16 && Stamina >= 11 * StaminaMax / 16)
-		// {
-		// 	_sprite.Texture = NormalTextureList[12];
-		// }
-		// else if (Stamina < 11 * StaminaMax / 16 && Stamina >= 10 * StaminaMax / 16)
-		// {
-		// 	_sprite.Texture = NormalTextureList[11];
-		// }
-		// else if (Stamina < 10 * StaminaMax / 16 && Stamina >= 9 * StaminaMax / 16)
-		// {
-		// 	_sprite.Texture = NormalTextureList[10];
-		// }
-		// else if (Stamina < 9 * StaminaMax / 16 && Stamina >= 8 * StaminaMax / 16)
-		// {
-		// 	_sprite.Texture = NormalTextureList[9];
-		// }
-		// else if (Stamina < 8 * StaminaMax / 16 && Stamina >= 7 * StaminaMax / 16)
-		// {
-		// 	_sprite.Texture = NormalTextureList[8];
-		// }
-		// else if (Stamina < 7 * StaminaMax / 16 && Stamina >= 6 * StaminaMax / 16)
-		// {
-		// 	_sprite.Texture = NormalTextureList[7];
-		// }
-		// else if (Stamina < 6 * StaminaMax / 16 && Stamina >= 5 * StaminaMax / 16)
-		// {
-		// 	_sprite.Texture = NormalTextureList[6];
-		// }
-		// else if (Stamina < 5 * StaminaMax / 16 && Stamina >= 4 * StaminaMax / 16)
-		// {
-		// 	_sprite.Texture = NormalTextureList[5];
-		// }
-		// else if (Stamina < 4 * StaminaMax / 16 && Stamina >= 3 * StaminaMax / 16)
-		// {
-		// 	_sprite.Texture = NormalTextureList[4];
-		// }
-		// else if (Stamina < 3 * StaminaMax / 16 && Stamina >= 2 * StaminaMax / 16)
-		// {
-		// 	_sprite.Texture = NormalTextureList[3];
-		// }
-		// else if (Stamina < 2 * StaminaMax / 16 && Stamina >= StaminaMax / 16)
-		// {
-		// 	_sprite.Texture = NormalTextureList[2];
-		// }
-		// else if (Stamina < StaminaMax / 16 && Stamina >= 0.0f)
-		// {
-		// 	_sprite.Texture = NormalTextureList[1];
-		// }
+	}
+
+	public float EulersMethod(float x, bool decay)
+	{
+		float function;
+		if (decay)
+		{
+			function = Mathf.Exp(-x);
+			return function;	
+		}
+		function = Mathf.Exp(x);
+		return function;
 	}
 
 	public int GetTextureInt()

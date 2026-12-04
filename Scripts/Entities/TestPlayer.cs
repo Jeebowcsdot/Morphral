@@ -102,10 +102,12 @@ public partial class TestPlayer : Player
 
 	private void OnAnimationFinished()
 	{
-		if (_sprite.Animation == "RoundhouseKick")
-		{
-			_sprite.Play("Idle");
-		}
+		// if (_sprite.Animation == "RoundhouseKick")
+		// {
+		// 	_sprite.Play("Idle");
+		// }
+		_sprite.Play("Idle");
+		GD.Print("play");
 	}
 
 	private void UpdateCollision()
