@@ -2,11 +2,15 @@
 	"0": [
 		{
 			"Name": "Roundhouse Kick",
-			"Texture": "res://Sprites/Single Sprites/PlayerSpriteSheet4.png"
+			"Texture": "res://Sprites/Single Sprites/PlayerSpriteSheet4.png",
+			"Damage": 25.0,
+			"Action": "1"
 		},
 		{
 			"Name": "Spin Hook Kick",
-			"Texture": "res://Sprites/Single Sprites/PlayerHookSheet2.png"
+			"Texture": "res://Sprites/Single Sprites/PlayerHookSheet2.png",
+			"Damage": 100.0,
+			"Action": "2"
 		}
 	]
 }

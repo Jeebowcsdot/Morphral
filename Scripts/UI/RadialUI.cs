@@ -125,7 +125,6 @@ public override void _Input(InputEvent @event)
 	{
 		if (GetParent<CanvasLayer>().Visible == true)
 		{
-			GD.Print("visible");
 			Engine.TimeScale = 0.1f;
 		}
 		else

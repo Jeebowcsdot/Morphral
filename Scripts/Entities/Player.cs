@@ -26,9 +26,9 @@ public partial class Player : CharacterBody2D
 
 	public enum Actions
 	{
+		Dash,
 		RoundhouseKick,
 		SpinHookKick,
-		Dash
 	}
 
 	public enum Dir
@@ -53,6 +53,9 @@ public partial class Player : CharacterBody2D
 	protected Godot.Collections.Dictionary<Player.Characters, Godot.Collections.Array<Attacks>>
 	 AttackDict { get; set; } = new();
 
+	protected Godot.Collections.Dictionary<Actions, Attacks> RelevantActions { get; set; } = new();
+	public Actions CurrentAttack { get; set; }
+	
 	private const string JsonPath = "res://Json/Attacks.json";
 	
 	// Movement and Velocity
@@ -64,9 +67,9 @@ public partial class Player : CharacterBody2D
 	public Dir CurrentDir { get; protected set; } = Dir.Right; 
 
 	// Statistics and Combat
-	public float BaseAttack { get; protected init; } = 20.0f;
-	public  float KickDamage { get; protected set; } = 20.0f;
-	public float Defense { get; protected set; } = 25.0f;
+	public float BaseAttack { get; protected set; } = 20.0f;
+	public  float KickDamage { get; protected set; } = 20.0f; // This will be replaced
+	public float Defense { get; set; } = 25.0f;
 	public float BaseDefense { get; protected set; } = 25.0f;
 	public float DefenseSubtraction { get; protected set; } = 10.0f;
 	public float Stamina { get; protected set; } = 80.0f;
@@ -122,7 +125,6 @@ public partial class Player : CharacterBody2D
 
 	public override void _PhysicsProcess(double delta)
 	{
-		GD.Print(Defense);
 		Direction = Input.GetVector("MoveLeft", "MoveRight", "MoveUp", "MoveDown");
 		if (CurrentStatus == Status.Default)
 		{
@@ -275,7 +277,7 @@ public partial class Player : CharacterBody2D
 		}
 		bool isCrit = false;
 		_rng = new RandomNumberGenerator();
-		float totalDamage = KickDamage * BaseAttack / (KickDamage + Defense);
+		float totalDamage = KickDamage * BaseAttack / (KickDamage/2 + Defense);
 		float offset = _rng.RandfRange((-1) * totalDamage * 0.1f, totalDamage * 0.1f);
 		totalDamage += offset;
 
@@ -315,12 +317,45 @@ public partial class Player : CharacterBody2D
 				Godot.Collections.Dictionary<string, string> dict = valueArray[i];
 				string name = dict["Name"];
 				Texture2D texture = GD.Load<Texture2D>(dict["Texture"]);
-				Attacks a = new Attacks((Characters)index, name, texture);
+				string damage = dict["Damage"];
+				string action = dict["Action"];
+				Attacks a = new Attacks((Characters)index, name, texture, float.Parse(damage), (Actions)int.Parse(action));
 				gdArray.Add(a);
 			}
 
 			AttackDict.Add((Characters)index, gdArray);
-
 		}
+	}
+
+	// protected Godot.Collections.Array<Attacks> relevantAttacks(Characters chara)
+	// {
+	// 	foreach (var (key, value) in AttackDict)
+	// 	{
+	// 		if (key == chara)
+	// 		{
+	// 			return value;
+	// 		}
+	// 	}
+	// 	GD.PushError("Value not found.");
+	// 	return null;
+	// }
+
+	protected Godot.Collections.Dictionary<Actions, Attacks> relevantAttacks(Characters chara)
+	{
+		GD.Print(AttackDict);
+		Godot.Collections.Dictionary<Actions, Attacks> dict = new();
+		foreach (var (key, value) in AttackDict)
+		{
+			if (key == chara)
+			{
+				foreach (Attacks a in value)
+				{
+					dict.Add(a.Action, a);
+				}
+				return dict;
+			}
+		}
+		GD.PushError("Failed to find actions.");
+		return null;
 	}
 }

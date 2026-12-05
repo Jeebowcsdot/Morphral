@@ -7,16 +7,28 @@ public partial class Attacks : Control
 	public Player.Characters Char;
 	public string Name;
 	public Texture2D Texture;
+	public float Damage;
+	public Player.Actions Action;
 
 	private const int Numerator = 15;
 	private const int Factor = 100;
 
-	public Attacks(Player.Characters c, string n, Texture2D t)
+	public Attacks(Player.Characters c, string n, Texture2D t, 
+		float d, Player.Actions a)
 	{
 		Char = c;
 		Name = n;
 		Texture = t;
+		Damage = d;
+		Action = a;
 	}
+
+	// public Attacks(Player.Characters c, string n, Texture2D t)
+	// {
+	// 	Char = c;
+	// 	Name = n;
+	// 	Texture = t;
+	// }
 
 	public void DrawTexture()
 	{

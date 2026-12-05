@@ -28,17 +28,16 @@ public partial class TestPlayer : Player
 	// Others
 	private RandomNumberGenerator _rng;
 
-	// morphing
-	private Actions _currentAttack = Actions.SpinHookKick;
-
 	public override void _Ready()
 	{
-		// Set to morphed character
-		PlayerChar = Characters.TestPlayer;
-
 		// Loads everything inside _Ready() from Player.cs
 		base._Ready();
-
+		
+		// Set to morphed character
+		CurrentAttack = Actions.SpinHookKick;
+		PlayerChar = Characters.TestPlayer;
+		RelevantActions = relevantAttacks(Characters.TestPlayer);
+		
 		// Setting all Node Variables
 		_sprite = GetNode<AnimatedSprite2D>("PlayerSpriteAnimated");
 		_collisionBody = GetNode<CollisionShape2D>("CollisionBody");
@@ -57,15 +56,19 @@ public partial class TestPlayer : Player
 		UpdateCollision();
 	}
 
-
+	public override void _PhysicsProcess(double delta)
+	{
+		base._PhysicsProcess(delta);
+		KickDamage = RelevantActions[CurrentAttack].Damage;
+	}
 
 	public override void _Input(InputEvent @event)
 	{
 		base._Input(@event);
 
-		if (Input.IsActionJustPressed("Attack") && CurrentStatus != Status.Tired && !CooldownActions.Contains(_currentAttack))
+		if (Input.IsActionJustPressed("Attack") && CurrentStatus != Status.Tired && !CooldownActions.Contains(CurrentAttack))
 		{
-			switch (_currentAttack)
+			switch (CurrentAttack)
 			{
 				case Actions.RoundhouseKick:
 					_sprite.Play("RoundhouseKick");
@@ -102,12 +105,7 @@ public partial class TestPlayer : Player
 
 	private void OnAnimationFinished()
 	{
-		// if (_sprite.Animation == "RoundhouseKick")
-		// {
-		// 	_sprite.Play("Idle");
-		// }
 		_sprite.Play("Idle");
-		GD.Print("play");
 	}
 
 	private void UpdateCollision()

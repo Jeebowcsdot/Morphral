@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using System.Runtime.InteropServices.JavaScript;
 using Godot;
@@ -42,24 +43,21 @@ public partial class StaminaWheel : Node2D
 		if (Stamina <= 0)
 		{
 			_player.OnTired();
+			_player.Defense = _player.BaseDefense * eFunction
+				(16, (float)(Mathf.Log(0.5) / 16));
 		}
 		else
 		{
 			Sprite.Texture = NormalTextureList[GetTextureInt()];
 			_player.Defense = _player.BaseDefense 
-			* EulersMethod((16 - GetTextureInt()) as float, true); 
+			* eFunction((16 - GetTextureInt()), 
+				(float)(Mathf.Log(0.5)/16)); // Parameter k halves the stamina after the stamina ran out. 
 		}
 	}
 
-	public float EulersMethod(float x, bool decay)
+	public float eFunction(float x, float k)
 	{
-		float function;
-		if (decay)
-		{
-			function = Mathf.Exp(-x);
-			return function;	
-		}
-		function = Mathf.Exp(x);
+		float function = Mathf.Pow(Mathf.E, x * k); // f(x) = e^(kx)
 		return function;
 	}
 
