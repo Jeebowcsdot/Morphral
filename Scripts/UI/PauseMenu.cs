@@ -21,6 +21,10 @@ public partial class PauseMenu : Control
 	private float _w;
 	private float _h;
 
+	// Shaders
+	private ShaderMaterial _blurShader;
+	private ShaderMaterial _colorShader;
+
 	private readonly Font _sigmaFont = GD.Load<Font>("res://Fonts/sigmarcyrillic.otf");
 	
 	public override void _Ready()
@@ -36,6 +40,10 @@ public partial class PauseMenu : Control
 		_vBoxLabels = _vBoxContainer.GetChildren();
 		_player = GetNode<Player>("/root/Main/TestPlayer");
 		_parent = GetParent<CanvasLayer>();
+
+		_colorShader = _colorRect.Material as ShaderMaterial;
+		_blurShader = _blurRect.Material as ShaderMaterial;
+
 
 		// signals
 		_parent.VisibilityChanged += OnVisibilityChanged;
@@ -89,27 +97,55 @@ public partial class PauseMenu : Control
 		{
 			_parent.Visible = !_parent.Visible;
 			_player.inPauseMenu = _parent.Visible;
-			if (GetTree().Paused || Engine.TimeScale != 1f) {
-				GD.Print("hi");
+			if (GetTree().Paused || Engine.TimeScale != 1f) 
+			{
 				 Engine.TimeScale = 1f;
-				 GetTree().Paused = false; }
+				 GetTree().Paused = false; 
+			}
 		}
 	}
 
+	private Tween shaderTween;
+	private Tween timeTween;
+
 	private void OnVisibilityChanged()
 	{
-		Tween tween = GetTree().CreateTween();
-		if (!_parent.Visible) {
+		shaderTween?.Kill();
+		timeTween?.Kill();
+		if (!_parent.Visible)
+		{
+			SetParameter(0f);
 			Engine.TimeScale = 1f;
-			tween.Kill();
-			return; }
-		tween.Finished += () => TweenFinished(tween);
-		tween.TweenMethod(Callable.From<float>(SetEngineTime), 1f, 0.1f, 0.2f);
+			GetTree().Paused = false;
+			return;
+			// _colorShader.SetShaderParameter("t", 0f);
+			// shaderTween.Finished += () => ShaderTweenFinished(shaderTween);
+			// shaderTween.TweenMethod(Callable.From<float>(SetParameter), 0f, 0.55f, 0.5f);
+		}
+		SetParameter(0f);
+
+		shaderTween = GetTree().CreateTween();
+		shaderTween.Finished += () => ShaderTweenFinished(shaderTween);
+		shaderTween.TweenMethod(Callable.From<float>(SetParameter), 0f, 0.55f, 0.5f);
+
+		timeTween = GetTree().CreateTween();
+		timeTween.Finished += () => TweenFinished(timeTween);
+		timeTween.TweenMethod(Callable.From<float>(SetEngineTime), 1f, 0.1f, 0.2f);
+	}
+
+	private void SetParameter(float parameter)
+	{
+		_colorShader?.SetShaderParameter("t", parameter);
 	}
 
 	private void SetEngineTime(float scale)
 	{
 		Engine.TimeScale = scale;
+	}
+
+	private void ShaderTweenFinished(Tween tween)
+	{
+		tween.Kill();
 	}
 
 	private void TweenFinished(Tween tween)

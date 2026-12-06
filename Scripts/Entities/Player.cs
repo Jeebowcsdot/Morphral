@@ -69,7 +69,7 @@ public partial class Player : CharacterBody2D
 
 	// Statistics and Combat
 	public float BaseAttack { get; protected set; } = 20.0f;
-	public  float KickDamage { get; protected set; } = 20.0f; // This will be replaced
+	public  float KickDamage { get; protected set; } = 20.0f;
 	public float Defense { get; set; } = 25.0f;
 	public float BaseDefense { get; protected set; } = 25.0f;
 	public float DefenseSubtraction { get; protected set; } = 10.0f;
@@ -87,6 +87,8 @@ public partial class Player : CharacterBody2D
 	public CollisionShape2D DamageCollision { get; protected set; }
 	public Node2D AttackPoint { get; protected set; }
 	public RadialUI Rad { get; protected set; }
+	public PauseMenu Pause { get; private set; }
+	public CanvasLayer PauseCanvas {get; private set; } = new();
 	
 	// Information
 	public bool inRadialMenu { get; protected set; } = false;
@@ -103,8 +105,10 @@ public partial class Player : CharacterBody2D
 		// Radial UI Setup
 		LoadAttacks();
 		Rad = new RadialUI(AttackDict, this);
-		this.GetParent<Node2D>().GetNode<CanvasLayer>("RadialUICanvasLayer").AddChild(Rad);
+		GetParent<Node2D>().GetNode<CanvasLayer>("RadialUICanvasLayer").AddChild(Rad);
 		Rad.GetParent<CanvasLayer>().Hide();
+		
+		// Pause = new PauseMenu();
 		
 		// Setting Variables
 		DamageArea = GetNode<Area2D>("DmgArea");
@@ -153,7 +157,7 @@ public partial class Player : CharacterBody2D
 			{
 				exhaustionTimer = new Timer();
 				exhaustionTimer.Timeout += OnStaminaExhaustionTimeout;
-				this.AddChild(exhaustionTimer);
+				AddChild(exhaustionTimer);
 				exhaustionTimer.WaitTime = timerTime;
 				exhaustionTimer.Start();
 			}
@@ -161,8 +165,21 @@ public partial class Player : CharacterBody2D
 		MoveAndSlide();
 	}
 
+	private PauseMenu pause;
 	public override void _Input(InputEvent @event)
 	{
+		// if (Input.IsActionJustPressed("pause")) 
+		// {
+		// 	if (pause != null)
+		// 	{
+		// 		pause = new PauseMenu();
+		// 		GetParent<Node2D>().AddChild(pause);
+		// 	}
+		// 	else
+		// 	{
+		// 		pause.QueueFree();
+		// 	}
+		// }
 		if (Input.IsActionPressed("RadialMenu"))
 		{
 			Rad.GetParent<CanvasLayer>().Show();

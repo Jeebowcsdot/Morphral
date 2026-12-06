@@ -9,6 +9,7 @@
 shader = ExtResource("2_mfe2l")
 shader_parameter/finalBgColor = Vector4(0, 0, 0, 0)
 shader_parameter/darknessFactor = 0.2
+shader_parameter/t = 0.0
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_ynpdj"]
 shader = ExtResource("3_mfe2l")
