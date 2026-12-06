@@ -10,20 +10,22 @@ public partial class RadialUI : Control
 {
 	[Export] public Color BgColor { get; set; } = new Color(0.0f, 0.0f, 0.0f, 100.0f/255.0f);
 	[Export] public Color LineColor { get; set; } = new Color(255.0f, 255.0f, 255.0f, 100.0f/255.0f);
+	[Export] public Color SelectionColor { get; set; } = new Color(255f, 255f, 255f, 100f);
 
 	[Export] public int Radius { get; set; } = 1024;
 	[Export] public int Width { get; set; } = 8;
 
 	[Export] public int InnerRadius { get; set; } = 128;
 	[Export] public int InnerWidth { get; set; } = 8;
-
-	public int Selection {get; private set;} = 0;
 	
 	public List<Attacks> Options { get; private set; } = new List<Attacks>();
+	private Player _player;
+	// private int _selection = -1;
 
 	public RadialUI(Godot.Collections.Dictionary
-		<Player.Characters, Godot.Collections.Array<Attacks>> dict)
+		<Player.Characters, Godot.Collections.Array<Attacks>> dict, Player pl)
 	{
+		_player = pl;
 		Godot.Collections.Array<Attacks> a = dict.Values.First();
 		AttackUpdate(a);
 	}
@@ -73,7 +75,7 @@ public partial class RadialUI : Control
 			DrawLine(P1negative, P2negative, LineColor, InnerWidth, true);
 			if (GetParent<CanvasLayer>().GetChildCount() == 1)
 			{
-				Vector2 delta_r = new Vector2(0.0f, Radius) - new Vector2(0.0f, InnerRadius);
+				Vector2 dr = new Vector2(0.0f, Radius) - new Vector2(0.0f, InnerRadius);
 				int i = 0;
 				foreach (Attacks a in Options)
 				{
@@ -82,43 +84,61 @@ public partial class RadialUI : Control
 					a.Scale = new Vector2(0.5f, 0.5f);
 					if (i == 0)
 					{
-						a.Position = (new Vector2(w / 2f, h / 2f) - delta_r / 2f) + new Vector2(-312.5f, -482.5f);
+						a.Position = (new Vector2(w / 2f, h / 2f) - dr / 2f) + new Vector2(-312.5f, -482.5f);
 						i++;
 					}
 					else
 					{
-						a.Position = (new Vector2(w / 2f, h / 2f) - delta_r / 2f) + new Vector2(-312.5f, -482.5f) + new Vector2(0f, Radius);
+						a.Position = (new Vector2(w / 2f, h / 2f) - dr / 2f) + new Vector2(-312.5f, -482.5f) + new Vector2(0f, Radius);
 						i = 0;
 					}
 				}
-				// MoveToFront();
 			}
+
+			// switch (_selection)
+			// {
+			// 	case 0:
+			// 		
+			// }
 		}
 		Vector2 mousePos =  GetViewport().GetMousePosition();
 		DrawLine(mousePos - new Vector2(w / 2f, h / 2f), Vector2.Zero, Colors.White, Width, true);
 	}
 
-	public override void _Process(double delta)
+	public int GetSelectionInt()
 	{
-		QueueRedraw();
-
-		// Disclaimer: this section is currently hardcoded.
-		Vector2 mousePos = GetViewport().GetMousePosition();
+		if (!GetParent<CanvasLayer>().Visible)
+		{
+			// _selection = -1;
+			return -1;
+		}
+		int s = 0;
+		Vector2 mousePos = GetViewport().GetMousePosition() - new Vector2(w/2f, h/2f);
 		if (mousePos.Length() < InnerRadius)
 		{
-			Selection = -1;
+			// _selection = -1;
+			s = -1;
 		}
 		else if (mousePos.Length() < Radius && mousePos.Length() >= InnerRadius)
 		{
 			if (mousePos.Y < 0)
 			{
-				Selection = 0;
+				// _selection = 0;
+				s = 0;
+				
 			}
 			else
 			{
-				Selection = 1;
+				// _selection = 1;
+				s = 1;
 			}
 		}
+		return s;
+	}
+	
+	public override void _Process(double delta)
+	{
+		QueueRedraw();
 	}
 
 public override void _Input(InputEvent @event)

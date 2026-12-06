@@ -1,0 +1,114 @@
+[gd_scene format=3 uid="uid://31s7g2p3w1id"]
+
+[ext_resource type="Script" uid="uid://c2r0eaxudktdw" path="res://Scripts/UI/PauseMenu.cs" id="1_sc7n8"]
+[ext_resource type="Shader" uid="uid://dhj8fnnjvk51r" path="res://Scripts/UI/PauseBackgroundDark.gdshader" id="2_mfe2l"]
+[ext_resource type="Shader" uid="uid://cx76b1cdntu1i" path="res://Scripts/UI/Blur.gdshader" id="3_mfe2l"]
+[ext_resource type="FontFile" uid="uid://beqmja1dckvv" path="res://Fonts/sigmarcyrillic.otf" id="4_v1umv"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_3jck7"]
+shader = ExtResource("2_mfe2l")
+shader_parameter/finalBgColor = Vector4(0, 0, 0, 0)
+shader_parameter/darknessFactor = 0.2
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_ynpdj"]
+shader = ExtResource("3_mfe2l")
+shader_parameter/lod = 1.0000000475
+
+[node name="PauseMenuUI" type="CanvasLayer" unique_id=893167465]
+process_mode = 3
+
+[node name="Control" type="Control" parent="." unique_id=3375261]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("1_sc7n8")
+
+[node name="BgShaderRect" type="ColorRect" parent="Control" unique_id=466173767]
+material = SubResource("ShaderMaterial_3jck7")
+layout_mode = 0
+offset_right = 3843.0
+offset_bottom = 2160.0
+color = Color(0, 0, 0, 0.39215687)
+
+[node name="BgBlurRect" type="ColorRect" parent="Control" unique_id=753404036]
+material = SubResource("ShaderMaterial_ynpdj")
+layout_mode = 0
+offset_right = 3848.0
+offset_bottom = 2167.0
+
+[node name="PauseText" type="Label" parent="Control" unique_id=382186298]
+layout_mode = 0
+offset_left = 76.0
+offset_top = 124.0
+offset_right = 794.0
+offset_bottom = 416.0
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 15
+theme_override_fonts/font = ExtResource("4_v1umv")
+theme_override_font_sizes/font_size = 200
+text = "Pause"
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Control" unique_id=1263272539]
+layout_mode = 0
+offset_left = 153.0
+offset_top = 540.0
+offset_right = 589.0
+offset_bottom = 1345.0
+theme_override_constants/separation = 50
+
+[node name="ContinueText" type="Label" parent="Control/VBoxContainer" unique_id=1106663948]
+layout_mode = 2
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 10
+theme_override_fonts/font = ExtResource("4_v1umv")
+theme_override_font_sizes/font_size = 80
+text = "Continue"
+
+[node name="RestartText" type="Label" parent="Control/VBoxContainer" unique_id=568214851]
+layout_mode = 2
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 10
+theme_override_fonts/font = ExtResource("4_v1umv")
+theme_override_font_sizes/font_size = 80
+text = "Restart"
+
+[node name="OptionsText" type="Label" parent="Control/VBoxContainer" unique_id=1833133250]
+layout_mode = 2
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 10
+theme_override_fonts/font = ExtResource("4_v1umv")
+theme_override_font_sizes/font_size = 80
+text = "Options"
+
+[node name="CreditsText" type="Label" parent="Control/VBoxContainer" unique_id=993461406]
+layout_mode = 2
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 10
+theme_override_fonts/font = ExtResource("4_v1umv")
+theme_override_font_sizes/font_size = 80
+text = "Credits"
+
+[node name="QuitText" type="Label" parent="Control/VBoxContainer" unique_id=1666368247]
+layout_mode = 2
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 10
+theme_override_fonts/font = ExtResource("4_v1umv")
+theme_override_font_sizes/font_size = 80
+text = "Quit"
+
+[node name="CoolText" type="Label" parent="Control" unique_id=603876284]
+layout_mode = 0
+offset_left = 3562.0
+offset_top = 1995.0
+offset_right = 3840.0
+offset_bottom = 2160.0
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 5
+theme_override_fonts/font = ExtResource("4_v1umv")
+theme_override_font_sizes/font_size = 25
+text = "Morphral
+Terra Week 7
+v0.0.7
+^~^"
+horizontal_alignment = 2

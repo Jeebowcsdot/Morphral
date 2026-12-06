@@ -1,0 +1,122 @@
+using Godot;
+using Morph.Scripts;
+using System;
+using System.Linq;
+
+public partial class PauseMenu : Control
+{
+	// Child Nodes
+	private ColorRect _colorRect;
+	private ColorRect _blurRect;
+	private Label _pauseText;
+	private Label _coolText;
+	private VBoxContainer _vBoxContainer;
+	private Godot.Collections.Array<Node> _vBoxLabels;
+
+	// Nodes
+	private Player _player;
+	private CanvasLayer _parent;
+	
+	// Const
+	private float _w;
+	private float _h;
+
+	private readonly Font _sigmaFont = GD.Load<Font>("res://Fonts/sigmarcyrillic.otf");
+	
+	public override void _Ready()
+	{
+		// set vars
+		_w = GetViewport().GetVisibleRect().Size.X;
+		_h = GetViewport().GetVisibleRect().Size.Y;
+		_colorRect = GetNode<ColorRect>("BgShaderRect");
+		_blurRect = GetNode<ColorRect>("BgBlurRect");
+		_pauseText = GetNode<Label>("PauseText");
+		_coolText = GetNode<Label>("CoolText");
+		_vBoxContainer = GetNode<VBoxContainer>("VBoxContainer");
+		_vBoxLabels = _vBoxContainer.GetChildren();
+		_player = GetNode<Player>("/root/Main/TestPlayer");
+		_parent = GetParent<CanvasLayer>();
+
+		// signals
+		_parent.VisibilityChanged += OnVisibilityChanged;
+
+		// On ready Setup
+		_colorRect.Size = new Vector2(_w, _h);
+		_blurRect.Size = new Vector2(_w, _h);
+		_parent.Hide();
+
+		// Label setup
+		_pauseText.Position = new Vector2(
+			_w / 50f, _h / 8f - _pauseText.Size.Y / 2f);
+		_pauseText.Text = "Pause";
+		_pauseText.AddThemeFontSizeOverride("font_size", 200 * (int)(_h / 2160f));
+		_pauseText.AddThemeFontOverride("font", _sigmaFont);
+		_pauseText.AddThemeColorOverride("font_outline", Colors.Black);
+		_pauseText.AddThemeConstantOverride("font_outline_size", 15 * (int)(_h / 2160f));
+
+		_coolText.Position = new Vector2(
+			_w - _coolText.Size.X, _h - _coolText.Size.Y);
+		_coolText.HorizontalAlignment = HorizontalAlignment.Right;
+		_coolText.Text = "Morphral \n Terra Week 7 \n v0.0.7 \n ^~^";
+		_coolText.AddThemeFontOverride("font", _sigmaFont);
+		_coolText.AddThemeColorOverride("outline_color", Colors.Black);
+		_coolText.AddThemeFontSizeOverride("font_size", 25 * (int)(_h / 2160f));
+		_coolText.AddThemeConstantOverride("outline_size", 5 * (int)(_h / 2160f));
+
+		_vBoxContainer.Position = new Vector2(
+		_w / 25f, 2 * _h / 8f);
+
+		foreach (Node n in _vBoxLabels)
+		{
+			Label l = n as Label;
+			if (l == null) { GD.PushError("Label is null"); return; }
+
+			l.AddThemeFontOverride("font", _sigmaFont);
+			l.AddThemeFontSizeOverride("font_size", 80 * (int)(_h / 2160f));
+			l.AddThemeConstantOverride("outline_size", 5 * (int)(_h / 2160f));
+			l.AddThemeColorOverride("outline_color", Colors.Black);
+		}
+	}
+
+	public override void _Process(double delta)
+	{
+		base._Process(delta);
+	}
+
+	public override void _Input(InputEvent @event)
+	{
+		if (Input.IsActionJustPressed("Pause"))
+		{
+			_parent.Visible = !_parent.Visible;
+			_player.inPauseMenu = _parent.Visible;
+			if (GetTree().Paused || Engine.TimeScale != 1f) {
+				GD.Print("hi");
+				 Engine.TimeScale = 1f;
+				 GetTree().Paused = false; }
+		}
+	}
+
+	private void OnVisibilityChanged()
+	{
+		Tween tween = GetTree().CreateTween();
+		if (!_parent.Visible) {
+			Engine.TimeScale = 1f;
+			tween.Kill();
+			return; }
+		tween.Finished += () => TweenFinished(tween);
+		tween.TweenMethod(Callable.From<float>(SetEngineTime), 1f, 0.1f, 0.2f);
+	}
+
+	private void SetEngineTime(float scale)
+	{
+		Engine.TimeScale = scale;
+	}
+
+	private void TweenFinished(Tween tween)
+	{
+		if (!_parent.Visible) { Engine.TimeScale = 1f;return; }
+		GetTree().Paused = true;
+		tween.Kill();
+		
+	}
+}

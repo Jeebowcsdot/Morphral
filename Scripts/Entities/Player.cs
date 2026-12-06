@@ -55,6 +55,7 @@ public partial class Player : CharacterBody2D
 
 	protected Godot.Collections.Dictionary<Actions, Attacks> RelevantActions { get; set; } = new();
 	public Actions CurrentAttack { get; set; }
+	public Actions[] PlayerActions { get; protected set; }  
 	
 	private const string JsonPath = "res://Json/Attacks.json";
 	
@@ -88,7 +89,8 @@ public partial class Player : CharacterBody2D
 	public RadialUI Rad { get; protected set; }
 	
 	// Information
-	public bool InRadialMenu { get; protected set; } = false; 
+	public bool inRadialMenu { get; protected set; } = false;
+	public bool inPauseMenu { get; set; } = false;
 	
 	// Others
 	public Vector2 initialScale { get; protected set; }
@@ -100,7 +102,7 @@ public partial class Player : CharacterBody2D
 	{
 		// Radial UI Setup
 		LoadAttacks();
-		Rad = new RadialUI(AttackDict);
+		Rad = new RadialUI(AttackDict, this);
 		this.GetParent<Node2D>().GetNode<CanvasLayer>("RadialUICanvasLayer").AddChild(Rad);
 		Rad.GetParent<CanvasLayer>().Hide();
 		
@@ -161,19 +163,15 @@ public partial class Player : CharacterBody2D
 
 	public override void _Input(InputEvent @event)
 	{
-
-		if (Input.IsActionJustPressed("RadialMenu"))
+		if (Input.IsActionPressed("RadialMenu"))
 		{
-			if (InRadialMenu)
-			{
-				Rad.GetParent<CanvasLayer>().Hide();
-				InRadialMenu = false;
-			}
-			else
-			{
-				Rad.GetParent<CanvasLayer>().Show();
-				InRadialMenu = true;
-			}
+			Rad.GetParent<CanvasLayer>().Show();
+			inRadialMenu = true;
+		}
+		else
+		{
+			Rad.GetParent<CanvasLayer>().Hide();
+			inRadialMenu = false;
 		}
 		
 		if (@event is InputEventMouseButton eventMouseButton && eventMouseButton.ButtonIndex == MouseButton.Right)
@@ -306,7 +304,6 @@ public partial class Player : CharacterBody2D
 		foreach (var (key, value) in InitialDict)
 		{
 			int index = (int)key;
-			Characters Char = (Characters)index;
 			
 			Godot.Collections.Array<Godot.Collections.Dictionary<string, string>> valueArray 
 				= value.AsGodotArray<Godot.Collections.Dictionary<string, string>>(); // converts the Variant into an Array
@@ -327,22 +324,8 @@ public partial class Player : CharacterBody2D
 		}
 	}
 
-	// protected Godot.Collections.Array<Attacks> relevantAttacks(Characters chara)
-	// {
-	// 	foreach (var (key, value) in AttackDict)
-	// 	{
-	// 		if (key == chara)
-	// 		{
-	// 			return value;
-	// 		}
-	// 	}
-	// 	GD.PushError("Value not found.");
-	// 	return null;
-	// }
-
 	protected Godot.Collections.Dictionary<Actions, Attacks> relevantAttacks(Characters chara)
 	{
-		GD.Print(AttackDict);
 		Godot.Collections.Dictionary<Actions, Attacks> dict = new();
 		foreach (var (key, value) in AttackDict)
 		{

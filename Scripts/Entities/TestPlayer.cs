@@ -32,13 +32,14 @@ public partial class TestPlayer : Player
 	{
 		// Loads everything inside _Ready() from Player.cs
 		base._Ready();
-		
+
 		// Set to morphed character
 		CurrentAttack = Actions.SpinHookKick;
 		PlayerChar = Characters.TestPlayer;
 		RelevantActions = relevantAttacks(Characters.TestPlayer);
-		
-		// Setting all Node Variables
+		PlayerActions = [Actions.RoundhouseKick, Actions.SpinHookKick];
+
+	// Setting all Node Variables
 		_sprite = GetNode<AnimatedSprite2D>("PlayerSpriteAnimated");
 		_collisionBody = GetNode<CollisionShape2D>("CollisionBody");
 		_collisionPelvis = GetNode<CollisionShape2D>("CollisionPelvis");
@@ -56,10 +57,19 @@ public partial class TestPlayer : Player
 		UpdateCollision();
 	}
 
+	private int _s;
 	public override void _PhysicsProcess(double delta)
 	{
 		base._PhysicsProcess(delta);
-		KickDamage = RelevantActions[CurrentAttack].Damage;
+		_s = Rad.GetSelectionInt();
+		if (_s != -1)
+		{
+			CurrentAttack = PlayerActions[_s];
+		}
+		if (!Rad.GetParent<CanvasLayer>().Visible)
+		{
+			KickDamage = RelevantActions[CurrentAttack].Damage;
+		}
 	}
 
 	public override void _Input(InputEvent @event)
