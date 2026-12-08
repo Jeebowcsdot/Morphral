@@ -1,6 +1,7 @@
 using Godot;
 using Morph.Scripts;
 using System;
+using System.Collections.Generic;
 using System.Linq;
 
 public partial class PauseMenu : Control
@@ -21,10 +22,16 @@ public partial class PauseMenu : Control
 	private float _w;
 	private float _h;
 
-	// Shaders
+	// Information
+	private List<Vector2> _labelPositions;
+	private List<Vector2> _labelSizes;
+
+	// Shaders, Texture
 	private ShaderMaterial _blurShader;
 	private ShaderMaterial _colorShader;
-
+	private readonly Color _selectedFontColor = new Color(255f, 178f, 88f);
+	private readonly Color _selectedOutlineColor = new Color(196f, 32f, 0f);
+	private readonly Color _selectedPressedColor = new Color(170f, 88f, 0f);
 	private readonly Font _sigmaFont = GD.Load<Font>("res://Fonts/sigmarcyrillic.otf");
 	
 	public override void _Ready()
@@ -61,6 +68,9 @@ public partial class PauseMenu : Control
 		_pauseText.AddThemeFontOverride("font", _sigmaFont);
 		_pauseText.AddThemeColorOverride("font_outline", Colors.Black);
 		_pauseText.AddThemeConstantOverride("font_outline_size", 15 * (int)(_h / 2160f));
+		_pauseText.AddThemeColorOverride("font_color", Colors.White);
+		// _pauseText.MouseEntered += () => OnLabelAreaEntered(_pauseText);
+		// Connect("meta_clicked", _pauseText, "")
 
 		_coolText.Position = new Vector2(
 			_w - _coolText.Size.X, _h - _coolText.Size.Y);
@@ -69,7 +79,8 @@ public partial class PauseMenu : Control
 		_coolText.AddThemeFontOverride("font", _sigmaFont);
 		_coolText.AddThemeColorOverride("outline_color", Colors.Black);
 		_coolText.AddThemeFontSizeOverride("font_size", 25 * (int)(_h / 2160f));
-		_coolText.AddThemeConstantOverride("outline_size", 5 * (int)(_h / 2160f));
+		_coolText.AddThemeConstantOverride("font_outline_size", 5 * (int)(_h / 2160f));
+		_coolText.AddThemeColorOverride("font_color", Colors.White);
 
 		_vBoxContainer.Position = new Vector2(
 		_w / 25f, 2 * _h / 8f);
@@ -82,13 +93,18 @@ public partial class PauseMenu : Control
 			l.AddThemeFontOverride("font", _sigmaFont);
 			l.AddThemeFontSizeOverride("font_size", 80 * (int)(_h / 2160f));
 			l.AddThemeConstantOverride("outline_size", 5 * (int)(_h / 2160f));
-			l.AddThemeColorOverride("outline_color", Colors.Black);
+			l.AddThemeColorOverride("font_outline_color", Colors.Black);
+			l.AddThemeColorOverride("font_color", Colors.White);
+			Vector2 labelPos = _vBoxContainer.Position + l.Position;
+
+			_labelPositions.Add(labelPos);
+			_labelSizes.Add(l.Size);
 		}
 	}
 
-	public override void _Process(double delta)
+	public override void _UnhandledInput(InputEvent @event)
 	{
-		base._Process(delta);
+		Vector2 mousePos = GetViewport().GetMousePosition();
 	}
 
 	public override void _Input(InputEvent @event)
@@ -118,9 +134,6 @@ public partial class PauseMenu : Control
 			Engine.TimeScale = 1f;
 			GetTree().Paused = false;
 			return;
-			// _colorShader.SetShaderParameter("t", 0f);
-			// shaderTween.Finished += () => ShaderTweenFinished(shaderTween);
-			// shaderTween.TweenMethod(Callable.From<float>(SetParameter), 0f, 0.55f, 0.5f);
 		}
 		SetParameter(0f);
 

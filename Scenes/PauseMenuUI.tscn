@@ -1,8 +1,8 @@
 [gd_scene format=3 uid="uid://31s7g2p3w1id"]
 
 [ext_resource type="Script" uid="uid://c2r0eaxudktdw" path="res://Scripts/UI/PauseMenu.cs" id="1_sc7n8"]
-[ext_resource type="Shader" uid="uid://dhj8fnnjvk51r" path="res://Scripts/UI/PauseBackgroundDark.gdshader" id="2_mfe2l"]
-[ext_resource type="Shader" uid="uid://cx76b1cdntu1i" path="res://Scripts/UI/Blur.gdshader" id="3_mfe2l"]
+[ext_resource type="Shader" uid="uid://dhj8fnnjvk51r" path="res://Shaders/PauseBackgroundDark.gdshader" id="2_mfe2l"]
+[ext_resource type="Shader" uid="uid://cx76b1cdntu1i" path="res://Shaders/Blur.gdshader" id="3_mfe2l"]
 [ext_resource type="FontFile" uid="uid://beqmja1dckvv" path="res://Fonts/sigmarcyrillic.otf" id="4_v1umv"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_3jck7"]
@@ -19,10 +19,12 @@ shader_parameter/lod = 1.0000000475
 process_mode = 3
 
 [node name="Control" type="Control" parent="." unique_id=3375261]
+process_mode = 3
 layout_mode = 3
 anchors_preset = 0
 offset_right = 40.0
 offset_bottom = 40.0
+mouse_filter = 2
 script = ExtResource("1_sc7n8")
 
 [node name="BgShaderRect" type="ColorRect" parent="Control" unique_id=466173767]
@@ -30,6 +32,7 @@ material = SubResource("ShaderMaterial_3jck7")
 layout_mode = 0
 offset_right = 3843.0
 offset_bottom = 2160.0
+mouse_filter = 2
 color = Color(0, 0, 0, 0.39215687)
 
 [node name="BgBlurRect" type="ColorRect" parent="Control" unique_id=753404036]
@@ -37,6 +40,7 @@ material = SubResource("ShaderMaterial_ynpdj")
 layout_mode = 0
 offset_right = 3848.0
 offset_bottom = 2167.0
+mouse_filter = 2
 
 [node name="PauseText" type="Label" parent="Control" unique_id=382186298]
 layout_mode = 0
@@ -59,8 +63,10 @@ offset_bottom = 1345.0
 theme_override_constants/separation = 50
 
 [node name="ContinueText" type="Label" parent="Control/VBoxContainer" unique_id=1106663948]
+process_mode = 3
 layout_mode = 2
-theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_colors/font_color = Color(0.6666667, 0.34509805, 0, 1)
+theme_override_colors/font_outline_color = Color(0.7703099, 0.12591654, 4.813075e-07, 1)
 theme_override_constants/outline_size = 10
 theme_override_fonts/font = ExtResource("4_v1umv")
 theme_override_font_sizes/font_size = 80

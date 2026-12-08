@@ -158,3 +158,9 @@ position = Vector2(582.5, -535)
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1555042513]
 zoom = Vector2(1.25, 1.25)
 position_smoothing_speed = 8.5
+
+[node name="CanvasLayer" type="CanvasLayer" parent="Camera2D" unique_id=1995128793]
+
+[node name="ColorRect" type="ColorRect" parent="Camera2D/CanvasLayer" unique_id=971937032]
+offset_right = 40.0
+offset_bottom = 40.0

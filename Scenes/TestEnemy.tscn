@@ -1,8 +1,14 @@
 [gd_scene format=3 uid="uid://cl3atr0rsomux"]
 
 [ext_resource type="Script" uid="uid://c7elnmo58o7gd" path="res://Scripts/Entities/TestEnemy.cs" id="1_fwg11"]
+[ext_resource type="Shader" uid="uid://b43u6qnmdcoum" path="res://Shaders/Damage.gdshader" id="2_amx23"]
 [ext_resource type="Texture2D" uid="uid://csgxbkor7i3na" path="res://icon.svg" id="2_b5pkw"]
 [ext_resource type="FontFile" uid="uid://beqmja1dckvv" path="res://Fonts/sigmarcyrillic.otf" id="3_amx23"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_3jkur"]
+shader = ExtResource("2_amx23")
+shader_parameter/redColor = Vector4(4, 1.2, 1, 1)
+shader_parameter/isActive = true
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_3jck7"]
 
@@ -10,6 +16,7 @@
 script = ExtResource("1_fwg11")
 
 [node name="EnemySprite" type="Sprite2D" parent="." unique_id=1573185438]
+material = SubResource("ShaderMaterial_3jkur")
 scale = Vector2(2.5, 2.5)
 texture = ExtResource("2_b5pkw")
 

@@ -89,6 +89,7 @@ public partial class Player : CharacterBody2D
 	public RadialUI Rad { get; protected set; }
 	public PauseMenu Pause { get; private set; }
 	public CanvasLayer PauseCanvas {get; private set; } = new();
+	private ColorRect _cameraRect { get; set; }
 	
 	// Information
 	public bool inRadialMenu { get; protected set; } = false;
@@ -108,14 +109,15 @@ public partial class Player : CharacterBody2D
 		GetParent<Node2D>().GetNode<CanvasLayer>("RadialUICanvasLayer").AddChild(Rad);
 		Rad.GetParent<CanvasLayer>().Hide();
 		
-		// Pause = new PauseMenu();
-		
 		// Setting Variables
 		DamageArea = GetNode<Area2D>("DmgArea");
 		DamageCollision = GetNode<CollisionShape2D>("DmgArea/DmgCollision");
 		AttackPoint = GetNode<Node2D>("DmgArea/AttackPoint");
 		initialScale = GetScale();
 		StaminaMax = Stamina;
+		_cameraRect = GetNode<ColorRect>("Camera2D/CanvasLayer/ColorRect");
+		_cameraRect.Size = new Vector2(GetViewport().GetVisibleRect().Size.X,
+			 GetViewport().GetVisibleRect().Size.Y);
 		
 		// Signals
 		DamageArea.BodyEntered += OnDmgBodyEntered;
