@@ -16,6 +16,7 @@
 [ext_resource type="Texture2D" uid="uid://dxcw050ie4cka" path="res://Sprites/Single Sprites/PlayerHookSheet1.png" id="11_lhgmo"]
 [ext_resource type="Texture2D" uid="uid://bq16s0hnx5ejv" path="res://Sprites/Single Sprites/PlayerHookSheet2.png" id="12_q2y7x"]
 [ext_resource type="Texture2D" uid="uid://c1n2oglw5vob7" path="res://Sprites/Single Sprites/PlayerHookSheet3.png" id="13_aq8px"]
+[ext_resource type="Shader" uid="uid://b43u6qnmdcoum" path="res://Shaders/Damage.gdshader" id="17_6qkhh"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_k3vus"]
 animations = [{
@@ -106,6 +107,10 @@ height = 795.0
 radius = 70.70935
 height = 189.79944
 
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_aq8px"]
+shader = ExtResource("17_6qkhh")
+shader_parameter/isActive = true
+
 [node name="TestPlayer" type="CharacterBody2D" unique_id=1008101840]
 z_index = 1
 scale = Vector2(0.4, 0.4)
@@ -162,5 +167,6 @@ position_smoothing_speed = 8.5
 [node name="CanvasLayer" type="CanvasLayer" parent="Camera2D" unique_id=1995128793]
 
 [node name="ColorRect" type="ColorRect" parent="Camera2D/CanvasLayer" unique_id=971937032]
-offset_right = 40.0
-offset_bottom = 40.0
+material = SubResource("ShaderMaterial_aq8px")
+offset_right = 3878.0
+offset_bottom = 2217.0
