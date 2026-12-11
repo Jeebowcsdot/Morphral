@@ -109,6 +109,7 @@ height = 189.79944
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_aq8px"]
 shader = ExtResource("17_6qkhh")
+shader_parameter/lod = 0.1
 
 [node name="TestPlayer" type="CharacterBody2D" unique_id=1008101840]
 z_index = 1

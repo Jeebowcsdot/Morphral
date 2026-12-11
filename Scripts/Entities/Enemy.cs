@@ -9,15 +9,17 @@ public partial class Enemy : RigidBody2D
 	protected Label DmgLabel;
 	protected ProgressBar HealthBar;
 	protected Label HpLabel;
+	protected Player player { get; private set; }
 	
 	public List<Label> LabelArray = new List<Label>();
 	public List<Timer> TimerArray = new List<Timer>();
 
 	// In-Game Stats
-	public float MaxHp { get; protected set; } = 100.0f;
-	public float Hp { get; protected set; } = 100.0f;
-	public float Defense { get; protected set; } = 10.0f;
-	public float Attack { get; protected set; } = 10.0f;
+	public float MaxHp { get; protected set; } = 100f;
+	public float Hp { get; protected set; } = 100f;
+	public float Defense { get; protected set; } = 10f;
+	public float Attack { get; protected set; } = 10f;
+	public float Speed { get; protected set; } = 2f;
 	
 	private Vector2 _labelPosition;
 	private RandomNumberGenerator _rng;
@@ -29,6 +31,7 @@ public partial class Enemy : RigidBody2D
 		DmgLabel = GetNode<Label>("DamageLabel");
 		HealthBar = GetNode<ProgressBar>("HealthBar");
 		_rng = new RandomNumberGenerator();
+		player = GetNode<Player>("/root/Main/TestPlayer");
 		
 		// RigidBody2D Modifier
 		GravityScale = 0.0f;
@@ -43,6 +46,24 @@ public partial class Enemy : RigidBody2D
 		HpLabel.Text = Hp + " / " + MaxHp;
 
 	}
+
+    public override void _PhysicsProcess(double delta)
+    {
+		GD.Print(TrackPlayerVector());
+    }
+
+	private float TrackPlayerFloat()
+	{
+		float toPlayer = player.Position.DistanceTo(this.Position);
+		return toPlayer;
+	}
+
+	private Vector2 TrackPlayerVector()
+	{
+		float dx = Mathf.Abs(player.Position.X - this.Position.X);
+		float dy = Mathf.Abs(player.Position.Y - this.Position.Y);
+		return new Vector2(dx, dy); 
+	} 
 
 	public void takeDamage(int dmg, Vector2 labelPos, bool isCrit = false)
 	{
