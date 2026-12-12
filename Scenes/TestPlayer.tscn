@@ -165,6 +165,7 @@ zoom = Vector2(1.25, 1.25)
 position_smoothing_speed = 8.5
 
 [node name="CanvasLayer" type="CanvasLayer" parent="Camera2D" unique_id=1995128793]
+visible = false
 
 [node name="ColorRect" type="ColorRect" parent="Camera2D/CanvasLayer" unique_id=971937032]
 material = SubResource("ShaderMaterial_aq8px")

@@ -1,14 +1,18 @@
 using System.Collections.Generic;
+using System.Data.Common;
 using Godot;
 
 namespace Morph.Scripts;
 
-public partial class Enemy : RigidBody2D
+public partial class Enemy : StaticBody2D
 {
 	// (Child-)Nodes
 	protected Label DmgLabel;
 	protected ProgressBar HealthBar;
 	protected Label HpLabel;
+	protected Area2D PlayerDetectionArea;
+	protected CollisionShape2D PlayerDetectionCollision;
+	private Timer _timer; 
 	protected Player player { get; private set; }
 	
 	public List<Label> LabelArray = new List<Label>();
@@ -19,8 +23,14 @@ public partial class Enemy : RigidBody2D
 	public float Hp { get; protected set; } = 100f;
 	public float Defense { get; protected set; } = 10f;
 	public float Attack { get; protected set; } = 10f;
-	public float Speed { get; protected set; } = 2f;
+	public float Speed { get; protected set; } = 10f;
 	
+	// Information
+	protected bool isPlayerInRange = false;
+	// protected bool isSpriteAnimated = true;
+	protected Vector2 lastRngVector = Vector2.Zero;
+
+	// Others
 	private Vector2 _labelPosition;
 	private RandomNumberGenerator _rng;
 	
@@ -31,10 +41,16 @@ public partial class Enemy : RigidBody2D
 		DmgLabel = GetNode<Label>("DamageLabel");
 		HealthBar = GetNode<ProgressBar>("HealthBar");
 		_rng = new RandomNumberGenerator();
+		PlayerDetectionArea = GetNode<Area2D>("PlayerZone");
+		PlayerDetectionCollision = GetNode<CollisionShape2D>("PlayerZone/CollisionShape2D");
+		_timer = GetNode<Timer>("WalkTimer");
+		HandleDirTimeout();
 		player = GetNode<Player>("/root/Main/TestPlayer");
+		Hp = MaxHp;
 		
-		// RigidBody2D Modifier
-		GravityScale = 0.0f;
+		// Signals
+		PlayerDetectionArea.AreaEntered += OnAreaChanged;
+		PlayerDetectionArea.AreaExited += OnAreaChanged;
 		
 		// Get Label Info
 		_labelPosition = DmgLabel.Position;
@@ -47,21 +63,55 @@ public partial class Enemy : RigidBody2D
 
 	}
 
-    public override void _PhysicsProcess(double delta)
+	private void OnAreaChanged(Area2D area)
+	{
+		isPlayerInRange = !isPlayerInRange;
+	}
+
+    public override void _Process(double delta)
     {
-		GD.Print(TrackPlayerVector());
+        GD.Print(_timer);
     }
 
-	private float TrackPlayerFloat()
+    public override void _PhysicsProcess(double delta)
+    {
+		if (isPlayerInRange)
+		{
+			Position += TrackPlayerVector().Normalized() * Speed;
+		}
+		else
+		{
+			if (_timer == null)
+			{
+				_timer = new Timer();
+				_timer.Timeout += HandleDirTimeout;
+				_timer.WaitTime = _rng.RandfRange(4f, 8f);
+				AddChild(_timer);
+				_timer.Start();
+			}
+			Position += lastRngVector.Normalized() * Speed / 5f;
+		}
+    }
+
+	private void HandleDirTimeout()
 	{
-		float toPlayer = player.Position.DistanceTo(this.Position);
-		return toPlayer;
+		GD.Print("handling it");
+		lastRngVector = RandomVector();
+		// _timer = null;
+		_timer.Free();
+	}
+
+	private Vector2 RandomVector()
+	{
+		Vector2 rngVector = new Vector2(
+			_rng.RandfRange(-1f, 1f), _rng.RandfRange(-1f, 1f));
+		return rngVector;
 	}
 
 	private Vector2 TrackPlayerVector()
 	{
-		float dx = Mathf.Abs(player.Position.X - this.Position.X);
-		float dy = Mathf.Abs(player.Position.Y - this.Position.Y);
+		float dx = player.Position.X - this.Position.X;
+		float dy = player.Position.Y - this.Position.Y;
 		return new Vector2(dx, dy); 
 	} 
 
