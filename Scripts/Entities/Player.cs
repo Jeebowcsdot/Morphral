@@ -42,7 +42,8 @@ public partial class Player : CharacterBody2D
 	public enum Characters
 	{
 		TestPlayer,
-		TestEnemy
+		TestEnemy,
+		CayEnemy
 	}
 	
 	// Morphing
@@ -55,7 +56,9 @@ public partial class Player : CharacterBody2D
 
 	protected Godot.Collections.Dictionary<Actions, Attacks> RelevantActions { get; set; } = new();
 	public Actions CurrentAttack { get; set; }
-	public Actions[] PlayerActions { get; protected set; }  
+	public Actions[] PlayerActions { get; protected set; }
+	public List<Characters> MorphList = new List<Characters>();
+	public bool mayMorph = false;
 	
 	private const string JsonPath = "res://Json/Attacks.json";
 	
@@ -90,6 +93,9 @@ public partial class Player : CharacterBody2D
 	public PauseMenu Pause { get; private set; }
 	public CanvasLayer PauseCanvas {get; private set; } = new();
 	private ColorRect _cameraRect { get; set; }
+	private Camera2D _camera { get; set; }
+	private TestPlayer _testp;
+	private CayPlayer _cayp;
 	
 	// Information
 	public bool inRadialMenu { get; protected set; } = false;
@@ -118,6 +124,9 @@ public partial class Player : CharacterBody2D
 		_cameraRect = GetNode<ColorRect>("Camera2D/CanvasLayer/ColorRect");
 		_cameraRect.Size = new Vector2(GetViewport().GetVisibleRect().Size.X,
 			 GetViewport().GetVisibleRect().Size.Y);
+		_camera = GetNode<Camera2D>("/root/Main/TestPlayer/Camera2D2");
+		_testp = GetNode<TestPlayer>("/root/Main/TestPlayer");
+		_cayp = GetNode<CayPlayer>("/root/Main/CayPlayer");
 		
 		// Signals
 		DamageArea.BodyEntered += OnDmgBodyEntered;
@@ -198,6 +207,28 @@ public partial class Player : CharacterBody2D
 			}
 		}
 		
+		// int n = MorphList.Count;
+		if (Input.IsActionJustPressed("Morph"))
+		{
+			if (PlayerChar == Characters.TestPlayer)
+			{
+				_testp.Hide();
+				_cayp.Show();
+				_camera.Reparent(_cayp);
+				_cayp.GlobalPosition = _testp.GlobalPosition;
+				PlayerChar = Characters.CayEnemy;
+			}
+
+			else if (PlayerChar == Characters.CayEnemy)
+			{
+				_cayp.Hide();
+				_testp.Show();
+				_camera.Reparent(_testp);
+				_testp.GlobalPosition = _cayp.GlobalPosition;
+				PlayerChar = Characters.TestPlayer;
+			}
+		}
+
 	}
 
 	protected void UpdateDir(Dir dir)
@@ -231,8 +262,8 @@ public partial class Player : CharacterBody2D
 		{
 			CooldownActions.Remove(action);
 			nBar -= 1;
-			bar.QueueFree();
-			timer.QueueFree();
+			bar.CallDeferred("queue_free");
+			timer.CallDeferred("queue_free");
 			return;
 		}
 		bar.Sprite.Texture = bar.TextureList[bar.i];
@@ -245,7 +276,7 @@ public partial class Player : CharacterBody2D
 		Defense = BaseDefense;
 		Wheel.StaminaReset();
 		Stamina = StaminaMax;
-		exhaustionTimer.QueueFree();
+		exhaustionTimer.CallDeferred("queue_free");
 		exhaustionTimer = null;
 	}
 

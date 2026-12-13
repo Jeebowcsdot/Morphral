@@ -30,10 +30,29 @@ public partial class TestPlayer : Player
 
 	public override void _Ready()
 	{
-		// Loads everything inside _Ready() from Player.cs
+	// Loads everything inside _Ready() from Player.cs
 		base._Ready();
 
-		// Set to morphed character
+	// Stats setup
+		Speed = 800f;
+		SprintSpeed = 1200f;
+		Acceleration = 100f;
+
+		BaseAttack = 20f;
+		KickDamage = 20f;
+		Defense = 25f;
+		BaseDefense = 25f;
+		DefenseSubtraction = 10f;
+		Stamina = 80f;
+
+	// Basic Setup
+		if (!MorphList.Contains(Characters.TestPlayer))
+		{
+			MorphList.Add(Characters.TestPlayer);
+		}
+		PlayerChar = Characters.TestPlayer;
+
+	// Set to morphed character
 		CurrentAttack = Actions.SpinHookKick;
 		PlayerChar = Characters.TestPlayer;
 		RelevantActions = relevantAttacks(Characters.TestPlayer);
@@ -47,11 +66,11 @@ public partial class TestPlayer : Player
 		_collisionLegR = GetNode<CollisionShape2D>("CollisionLegR");
 		_dmgCollision = GetNode<CollisionShape2D>("DmgArea/DmgCollision");
 
-		// Signals
+	// Signals
 		_sprite.FrameChanged += UpdateCollision;
 		_sprite.AnimationFinished += OnAnimationFinished;
 
-		// Basic tasks to do on Program start
+	// Basic tasks to do on Program start
 		_sprite.Play("Idle");
 		DamageArea.Hide();
 		UpdateCollision();
@@ -109,7 +128,7 @@ public partial class TestPlayer : Player
 
 	private void OnDashTimeout(Timer timer)
 	{
-		timer.QueueFree();
+		timer.CallDeferred("queue_free");
 		Velocity = Vector2.Zero;
 	}
 

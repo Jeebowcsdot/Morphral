@@ -1,0 +1,45 @@
+[gd_scene format=3 uid="uid://bygk0mychvn77"]
+
+[ext_resource type="FontFile" uid="uid://beqmja1dckvv" path="res://Fonts/sigmarcyrillic.otf" id="1_uebgo"]
+[ext_resource type="Script" uid="uid://bpk05goku86n0" path="res://Scripts/UI/TitleScreen.cs" id="1_vmg2h"]
+
+[node name="TitleScreen" type="Control" unique_id=22353873]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_vmg2h")
+
+[node name="TitleLabel" type="Label" parent="." unique_id=882688678]
+layout_mode = 0
+offset_right = 3060.0
+offset_bottom = 301.0
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 25
+theme_override_fonts/font = ExtResource("1_uebgo")
+theme_override_font_sizes/font_size = 200
+text = "Morphral - Terra Week 8"
+
+[node name="MyLabel" type="Label" parent="." unique_id=776923791]
+layout_mode = 0
+offset_left = 115.0
+offset_top = 249.0
+offset_right = 457.0
+offset_bottom = 325.0
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 10
+theme_override_fonts/font = ExtResource("1_uebgo")
+theme_override_font_sizes/font_size = 50
+text = "~By Jeebow"
+
+[node name="Button" type="Button" parent="." unique_id=1441732790]
+layout_mode = 0
+offset_left = 473.0
+offset_top = 1091.0
+offset_right = 3367.0
+offset_bottom = 1946.0
+theme_override_fonts/font = ExtResource("1_uebgo")
+theme_override_font_sizes/font_size = 250
+text = "START"

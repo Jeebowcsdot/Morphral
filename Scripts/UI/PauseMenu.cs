@@ -33,6 +33,7 @@ public partial class PauseMenu : Control
 	private readonly Color _selectedOutlineColor = new Color(196f, 32f, 0f);
 	private readonly Color _selectedPressedColor = new Color(170f, 88f, 0f);
 	private readonly Font _sigmaFont = GD.Load<Font>("res://Fonts/sigmarcyrillic.otf");
+	private Button _restartButton;
 	
 	public override void _Ready()
 	{
@@ -47,6 +48,7 @@ public partial class PauseMenu : Control
 		_vBoxLabels = _vBoxContainer.GetChildren();
 		_player = GetNode<Player>("/root/Main/TestPlayer");
 		_parent = GetParent<CanvasLayer>();
+		_restartButton = GetNode<Button>("RestartButton");
 
 		_colorShader = _colorRect.Material as ShaderMaterial;
 		_blurShader = _blurRect.Material as ShaderMaterial;
@@ -54,6 +56,7 @@ public partial class PauseMenu : Control
 
 		// signals
 		_parent.VisibilityChanged += OnVisibilityChanged;
+		_restartButton.Pressed += OnRestartButtonPressed;
 
 		// On ready Setup
 		_colorRect.Size = new Vector2(_w, _h);
@@ -100,6 +103,11 @@ public partial class PauseMenu : Control
 			_labelPositions.Add(labelPos);
 			_labelSizes.Add(l.Size);
 		}
+	}
+
+	private void OnRestartButtonPressed()
+	{
+		GetTree().ChangeSceneToFile("res://Scenes/TitleScreen.tscn");
 	}
 
 	public override void _UnhandledInput(InputEvent @event)

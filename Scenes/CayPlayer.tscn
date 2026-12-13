@@ -1,0 +1,76 @@
+[gd_scene format=3 uid="uid://cra7xswqhejxx"]
+
+[ext_resource type="Script" uid="uid://bwogchcq0b3aw" path="res://Scripts/Entities/CayPlayer.cs" id="1_rmqyw"]
+[ext_resource type="Texture2D" uid="uid://d3qcboyorkg0n" path="res://Sprites/Single Sprites/cayIdle0.png" id="1_wheng"]
+[ext_resource type="Texture2D" uid="uid://dmqrffmd5xtlm" path="res://Sprites/Single Sprites/cayIdle1.png" id="2_rmqyw"]
+[ext_resource type="Texture2D" uid="uid://bmeero5t26kgq" path="res://Sprites/Single Sprites/cayIdle2.png" id="3_k42m8"]
+[ext_resource type="Shader" uid="uid://b43u6qnmdcoum" path="res://Shaders/Damage.gdshader" id="4_8vp5m"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_3jck7"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_wheng")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_rmqyw")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_k42m8")
+}],
+"loop": 2,
+"name": &"Idle",
+"speed": 5.0
+}]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_uror3"]
+radius = 161.0
+height = 1522.0
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_r6syk"]
+shader = ExtResource("4_8vp5m")
+shader_parameter/lod = 0.1
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_rmqyw"]
+radius = 70.70935
+height = 189.79944
+
+[node name="CayPlayer" type="CharacterBody2D" unique_id=1432534244]
+scale = Vector2(0.25, 0.25)
+script = ExtResource("1_rmqyw")
+
+[node name="PlayerSpriteAnimated" type="AnimatedSprite2D" parent="." unique_id=681091516]
+sprite_frames = SubResource("SpriteFrames_3jck7")
+animation = &"Idle"
+frame_progress = 0.7232633
+flip_h = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1862917344]
+position = Vector2(76, 224)
+shape = SubResource("CapsuleShape2D_uror3")
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=874986194]
+visible = false
+zoom = Vector2(1.25, 1.25)
+position_smoothing_speed = 8.5
+
+[node name="CanvasLayer" type="CanvasLayer" parent="Camera2D" unique_id=93537854]
+visible = false
+
+[node name="ColorRect" type="ColorRect" parent="Camera2D/CanvasLayer" unique_id=299013351]
+material = SubResource("ShaderMaterial_r6syk")
+offset_right = 3878.0
+offset_bottom = 2217.0
+
+[node name="DmgArea" type="Area2D" parent="." unique_id=1816472168]
+scale = Vector2(0.99999994, 0.99999994)
+
+[node name="DmgCollision" type="CollisionShape2D" parent="DmgArea" unique_id=176762567]
+position = Vector2(-197.5, -387.5)
+rotation = -0.8517301
+scale = Vector2(0.92795455, 1.0656195)
+shape = SubResource("CapsuleShape2D_rmqyw")
+debug_color = Color(0.99999994, 0.17328465, 0.2358275, 0.41960785)
+
+[node name="AttackPoint" type="Node2D" parent="DmgArea" unique_id=1915467335]
+position = Vector2(582.5, -535)

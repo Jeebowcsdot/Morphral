@@ -115,7 +115,17 @@ theme_override_constants/outline_size = 5
 theme_override_fonts/font = ExtResource("4_v1umv")
 theme_override_font_sizes/font_size = 25
 text = "Morphral
-Terra Week 7
-v0.0.7
+Terra Week 8
+v0.0.8
 ^~^"
 horizontal_alignment = 2
+
+[node name="RestartButton" type="Button" parent="Control" unique_id=1318871158]
+layout_mode = 0
+offset_left = 100.0
+offset_top = 1881.0
+offset_right = 1056.0
+offset_bottom = 2060.0
+theme_override_fonts/font = ExtResource("4_v1umv")
+theme_override_font_sizes/font_size = 50
+text = "Press here to restart"

@@ -161,6 +161,7 @@ debug_color = Color(0.99999994, 0.17328465, 0.2358275, 0.41960785)
 position = Vector2(582.5, -535)
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1555042513]
+visible = false
 zoom = Vector2(1.25, 1.25)
 position_smoothing_speed = 8.5
 

@@ -47,8 +47,8 @@ public partial class Enemy : StaticBody2D
 		player = GetNode<Player>("/root/Main/TestPlayer");
 		
 		// Signals
-		PlayerDetectionArea.AreaEntered += OnAreaChanged;
-		PlayerDetectionArea.AreaExited += OnAreaChanged;
+		PlayerDetectionArea.BodyEntered += OnBodyChanged;
+		PlayerDetectionArea.BodyEntered += OnBodyChanged;
 		
 		// Get Label Info
 		_labelPosition = DmgLabel.Position;
@@ -61,15 +61,17 @@ public partial class Enemy : StaticBody2D
 
 	}
 
-	private void OnAreaChanged(Area2D area)
+	private void OnBodyChanged(Node2D body)
 	{
 		isPlayerInRange = !isPlayerInRange;
 	}
 
 	public override void _PhysicsProcess(double delta)
 	{
+		GD.Print(isPlayerInRange);
 		if (isPlayerInRange)
 		{
+			GD.Print("agro");
 			Position += TrackPlayerVector().Normalized() * Speed;
 		}
 		else
@@ -90,7 +92,7 @@ public partial class Enemy : StaticBody2D
 	{
 		GD.Print("handling it");
 		lastRngVector = RandomVector();
-		_timer.Free();
+		_timer.CallDeferred("queue_free");
 	}
 
 	private Vector2 RandomVector()
@@ -137,9 +139,8 @@ public partial class Enemy : StaticBody2D
 			MorphSkull skull = new MorphSkull();
 			skull.GlobalPosition = this.GlobalPosition;
 			GetParent<Node2D>().AddChild(skull);
-			this.CallDeferred("queue_free");
+			CallDeferred("queue_free");
 		} 
 	}
-	
 
 }
