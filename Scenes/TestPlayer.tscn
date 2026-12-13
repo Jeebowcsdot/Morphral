@@ -111,7 +111,7 @@ height = 189.79944
 shader = ExtResource("17_6qkhh")
 shader_parameter/lod = 0.1
 
-[node name="TestPlayer" type="CharacterBody2D" unique_id=1008101840]
+[node name="TestPlayer" type="CharacterBody2D" unique_id=1008101840 groups=["Player"]]
 z_index = 1
 scale = Vector2(0.4, 0.4)
 script = ExtResource("1_4qb2e")

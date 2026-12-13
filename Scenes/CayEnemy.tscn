@@ -38,7 +38,7 @@ script = ExtResource("1_c7lrf")
 scale = Vector2(0.5, 0.5)
 sprite_frames = SubResource("SpriteFrames_3jck7")
 animation = &"Idle"
-frame_progress = 0.97613186
+frame_progress = 0.42488894
 
 [node name="EnemyCollision" type="CollisionShape2D" parent="." unique_id=507818887]
 position = Vector2(-35, 105)

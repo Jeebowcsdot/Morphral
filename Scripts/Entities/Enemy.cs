@@ -27,7 +27,6 @@ public partial class Enemy : StaticBody2D
 	
 	// Information
 	protected bool isPlayerInRange = false;
-	// protected bool isSpriteAnimated = true;
 	protected Vector2 lastRngVector = Vector2.Zero;
 
 	// Others
@@ -46,7 +45,6 @@ public partial class Enemy : StaticBody2D
 		_timer = GetNode<Timer>("WalkTimer");
 		HandleDirTimeout();
 		player = GetNode<Player>("/root/Main/TestPlayer");
-		Hp = MaxHp;
 		
 		// Signals
 		PlayerDetectionArea.AreaEntered += OnAreaChanged;
@@ -68,13 +66,8 @@ public partial class Enemy : StaticBody2D
 		isPlayerInRange = !isPlayerInRange;
 	}
 
-    public override void _Process(double delta)
-    {
-        GD.Print(_timer);
-    }
-
-    public override void _PhysicsProcess(double delta)
-    {
+	public override void _PhysicsProcess(double delta)
+	{
 		if (isPlayerInRange)
 		{
 			Position += TrackPlayerVector().Normalized() * Speed;
@@ -89,15 +82,14 @@ public partial class Enemy : StaticBody2D
 				AddChild(_timer);
 				_timer.Start();
 			}
-			Position += lastRngVector.Normalized() * Speed / 5f;
+			Position += lastRngVector.Normalized() * Speed / 2f;
 		}
-    }
+	}
 
 	private void HandleDirTimeout()
 	{
 		GD.Print("handling it");
 		lastRngVector = RandomVector();
-		// _timer = null;
 		_timer.Free();
 	}
 
@@ -108,7 +100,7 @@ public partial class Enemy : StaticBody2D
 		return rngVector;
 	}
 
-	private Vector2 TrackPlayerVector()
+	protected Vector2 TrackPlayerVector()
 	{
 		float dx = player.Position.X - this.Position.X;
 		float dy = player.Position.Y - this.Position.Y;
@@ -142,6 +134,9 @@ public partial class Enemy : StaticBody2D
 
 		if (Hp <= 0)
 		{
+			MorphSkull skull = new MorphSkull();
+			skull.GlobalPosition = this.GlobalPosition;
+			GetParent<Node2D>().AddChild(skull);
 			this.CallDeferred("queue_free");
 		} 
 	}

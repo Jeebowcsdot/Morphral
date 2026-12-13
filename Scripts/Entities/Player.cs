@@ -170,18 +170,6 @@ public partial class Player : CharacterBody2D
 	private PauseMenu pause;
 	public override void _Input(InputEvent @event)
 	{
-		// if (Input.IsActionJustPressed("pause")) 
-		// {
-		// 	if (pause != null)
-		// 	{
-		// 		pause = new PauseMenu();
-		// 		GetParent<Node2D>().AddChild(pause);
-		// 	}
-		// 	else
-		// 	{
-		// 		pause.QueueFree();
-		// 	}
-		// }
 		if (Input.IsActionPressed("RadialMenu"))
 		{
 			Rad.GetParent<CanvasLayer>().Show();

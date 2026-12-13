@@ -23,8 +23,8 @@ public partial class PauseMenu : Control
 	private float _h;
 
 	// Information
-	private List<Vector2> _labelPositions;
-	private List<Vector2> _labelSizes;
+	private List<Vector2> _labelPositions = new();
+	private List<Vector2> _labelSizes = new();
 
 	// Shaders, Texture
 	private ShaderMaterial _blurShader;
